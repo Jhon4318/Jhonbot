@@ -273,11 +273,13 @@ function clientSkinToPlayerSkin (clientSkin) {
       expression_type: enumValue(frame.expression_type ?? frame.AnimationExpression ?? frame.ExpressionType, ['Linear', 'Blinking'])
     }
   })
-  const trustedSkinFlag = clientSkin.TrustedSkin === true
+  const trustedValue = clientSkin.TrustedSkin ?? clientSkin.TrustedSkinFlag
+  const trustedText = String(trustedValue ?? '').trim().toLowerCase()
+  const trustedSkinFlag = trustedValue === true || trustedText === 'true' || trustedText === '1'
     ? 'True'
-    : clientSkin.TrustedSkin === false
-      ? 'False'
-      : 'Unset'
+    : (trustedValue === false || trustedText === 'false' || trustedText === '0'
+        ? 'False'
+        : (trustedText === 'unset' ? 'Unset' : 'Unset'))
   return {
     skin_id: String(clientSkin.SkinId || ''),
     skin_resource_pack: decodeBase64Text(clientSkin.SkinResourcePatch || ''),
@@ -296,13 +298,9 @@ function clientSkinToPlayerSkin (clientSkin) {
     premium: clientSkin.PremiumSkin === true,
     persona: clientSkin.PersonaSkin === true,
     cape_on_classic: clientSkin.CapeOnClassicSkin === true,
-    primary_user: clientSkin.TrustedSkin !== false,
+    primary_user: clientSkin.PrimaryUser == null ? clientSkin.TrustedSkin !== false : clientSkin.PrimaryUser === true,
     overriding_player_appearance: clientSkin.OverrideSkin !== false,
-    // 1.26.60's packet reference names this TrustedSkinFlag. The mc-data
-    // serializer maps the same wire field as "trusted"; include both names so
-    // the serializer version and packet reference stay aligned.
     trusted: trustedSkinFlag,
-    trusted_skin_flag: trustedSkinFlag,
     profile_hash: String(clientSkin.ProfileHash || '')
   }
 }
@@ -486,11 +484,13 @@ function importSkinEntries (inputEntries) {
     SkinColor: personaBin?.skinColor || '#0',
     PersonaPieces: personaBin?.personaPieces?.length ? personaBin.personaPieces : (Array.isArray(embeddedSkin?.PersonaPieces) ? embeddedSkin.PersonaPieces : []),
     PieceTintColors: personaBin?.pieceTintColors?.length ? personaBin.pieceTintColors : (Array.isArray(embeddedSkin?.PieceTintColors) ? embeddedSkin.PieceTintColors : []),
-    PersonaSkin: personaBin?.personaSkin === true || embeddedSkin?.PersonaSkin === true,
-    PremiumSkin: embeddedSkin?.PremiumSkin === true,
-    CapeOnClassicSkin: false,
-    TrustedSkin: true,
-    OverrideSkin: true
+    PersonaSkin: personaBin ? personaBin.personaSkin === true : embeddedSkin?.PersonaSkin === true,
+    PremiumSkin: personaBin ? personaBin.premiumSkin === true : embeddedSkin?.PremiumSkin === true,
+    CapeOnClassicSkin: personaBin ? personaBin.capeOnClassicSkin === true : embeddedSkin?.CapeOnClassicSkin === true,
+    PrimaryUser: personaBin ? personaBin.primaryUser === true : embeddedSkin?.PrimaryUser !== false,
+    TrustedSkin: personaBin ? personaBin.trustedSkin : (embeddedSkin?.TrustedSkin ?? true),
+    OverrideSkin: personaBin ? personaBin.overrideSkin !== false : embeddedSkin?.OverrideSkin !== false,
+    ProfileHash: personaBin?.profileHash || String(embeddedSkin?.ProfileHash || '')
   }
   if (!previewPng) previewPng = PNG.sync.write({ width: texture.width, height: texture.height, data: texture.data })
   const textureFile = (skinPackTexture || pngCandidates[0])?.name ||
