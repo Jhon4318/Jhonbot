@@ -272,6 +272,14 @@ function syntheticTsukuyomiPersonaBin (skinIdValue = 'persona-test-skin-4d') {
     pixels[i + 3] = 255
   }
   const version = Buffer.from('1.14.0')
+  const profileHash = Buffer.alloc(32, 0x5a).toString('base64')
+  const personaTail = Buffer.concat([
+    Buffer.from([0, 0, skinId.length]), skinId,
+    Buffer.from([0, 0x11, 0x22, 0x33, 0xff, 0, 0]), // terminator, skin color, no pieces, no tints
+    Buffer.from([0, 1, 0, 1, 0]), // Premium, Persona, CapeOnClassic, PrimaryUser, OverridesPlayerAppearance
+    varInt(Buffer.byteLength('true')), Buffer.from('true'),
+    varInt(Buffer.byteLength(profileHash)), Buffer.from(profileHash)
+  ])
   return {
     buffer: Buffer.concat([
       Buffer.from([skinId.length]), skinId,
@@ -280,11 +288,13 @@ function syntheticTsukuyomiPersonaBin (skinIdValue = 'persona-test-skin-4d') {
       varInt(pixels.length), pixels,
       Buffer.alloc(512), // SkinStealer padding before its length-prefixed geometry record
       varInt(geometryBytes.length), geometryBytes,
-      Buffer.from([version.length]), version
+      Buffer.from([version.length]), version,
+      personaTail
     ]),
     pixels,
     geometry,
-    resourcePatch
+    resourcePatch,
+    profileHash
   }
 }
 
@@ -300,6 +310,12 @@ test('imports the actual Tsukuyomi Persona BIN layout including its 4D geometry 
   assert.equal(imported.meta.hasGeometry, true)
   assert.equal(imported.meta.sourceFormat, 'Tsukuyomi Persona BIN')
   assert.equal(imported.skinData.PersonaSkin, true)
+  assert.equal(imported.skinData.PremiumSkin, false)
+  assert.equal(imported.skinData.CapeOnClassicSkin, false)
+  assert.equal(imported.skinData.PrimaryUser, true)
+  assert.equal(imported.skinData.OverrideSkin, false)
+  assert.equal(imported.skinData.TrustedSkin, 'True')
+  assert.equal(imported.skinData.ProfileHash, sample.profileHash)
   assert.deepEqual(JSON.parse(Buffer.from(imported.skinData.SkinResourcePatch, 'base64').toString()), sample.resourcePatch)
   assert.deepEqual(JSON.parse(Buffer.from(imported.skinData.SkinGeometryData, 'base64').toString()), sample.geometry)
   assert.equal(imported.skinData.SkinGeometryDataEngineVersion, '1.14.0')
@@ -307,6 +323,13 @@ test('imports the actual Tsukuyomi Persona BIN layout including its 4D geometry 
   const wire = clientSkinToPlayerSkin(imported.skinData)
   assert.deepEqual(JSON.parse(wire.skin_resource_pack), sample.resourcePatch)
   assert.deepEqual(JSON.parse(wire.geometry_data), sample.geometry)
+  assert.equal(wire.premium, false)
+  assert.equal(wire.persona, true)
+  assert.equal(wire.cape_on_classic, false)
+  assert.equal(wire.primary_user, true)
+  assert.equal(wire.overriding_player_appearance, false)
+  assert.equal(wire.trusted, 'True')
+  assert.equal(wire.profile_hash, sample.profileHash)
 })
 
 test('skins.json tsukuyomi_full_skin selects the declared BIN when a folder contains multiple BIN files', () => {
