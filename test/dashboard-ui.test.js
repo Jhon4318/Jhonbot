@@ -90,17 +90,16 @@ test('Bot cards use shrink-safe rows and wrap their actions in narrow management
   assert.match(styles, /@container bot-management \(max-width:\s*235px\)/)
 })
 
-test('Bot operation panel grows naturally while only the workspace owns vertical scrolling', () => {
+test('Bot operation workspace and Bot controls stay fixed with no scrolling', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const fit = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
-  const workspaceFit = styles.slice(styles.lastIndexOf('0.9.13: grow Bot controls naturally'))
+  const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
   assert.ok(html.includes('class="control-panel-body"'))
   assert.equal(html.includes('control-panel-scroll'), false)
-  assert.match(fit, /#dashboardGrid > \.control-panel[\s\S]*height: auto !important/)
-  assert.match(fit, /\.control-panel \.control-panel-body\s*\{[\s\S]*overflow: visible !important;/s)
-  assert.match(fit, /flex: 0 0 auto;/)
-  assert.match(workspaceFit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow-y: auto !important/s)
-  assert.doesNotMatch(workspaceFit, /\.control-panel[^{}]*\{[^}]*overflow-y:\s*auto/s)
+  assert.match(fit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow: hidden !important/s)
+  assert.match(fit, /\[data-panel-id="control"\][\s\S]*height: 100% !important/s)
+  assert.match(fit, /\.control-panel \.control-panel-body\s*\{[\s\S]*overflow: hidden !important;/s)
+  assert.match(fit, /\.control-panel \.movement-card,[\s\S]*min-height: 0 !important/)
+  assert.doesNotMatch(fit, /overflow-y:\s*auto/)
 })
 
 
@@ -374,22 +373,16 @@ test('PlayerSkin queue insertion is reported as pending server acceptance, not a
   assert.ok(rendererSource.includes('サーバー受理・表示は未確認'))
 })
 
-test('movement controls and diagnostics expand naturally in the Bot operation panel', () => {
+test('movement controls and diagnostics are compact enough for the fixed operations viewport', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const latest = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
-  const workspaceFit = styles.slice(styles.lastIndexOf('0.9.13: grow Bot controls naturally'))
+  const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
   assert.ok(html.includes('class="control-panel-body"'))
-  assert.ok(latest.includes('.control-panel .dpad {'))
-  assert.ok(latest.includes('grid-template-columns: repeat(3, 43px);'))
-  assert.ok(latest.includes('grid-template-rows: repeat(3, 38px);'))
-  assert.ok(latest.includes('.control-panel .goto-form .field input {'))
-  assert.ok(latest.includes('height: 35px;'))
-  assert.match(latest, /\.control-panel \.control-layout\s*\{[^}]*flex: 0 0 auto !important;/s)
-  assert.match(latest, /\.control-panel-body > \.diagnostic-card\s*\{[^}]*flex: 0 0 auto !important;/s)
-  assert.match(workspaceFit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow-y: auto !important/s)
-  assert.match(workspaceFit, /\[data-panel-id="control"\][\s\S]*height: auto !important/s)
-  assert.match(workspaceFit, /\.control-panel \.control-layout\s*\{[^}]*grid-auto-rows: max-content !important/s)
-  assert.doesNotMatch(workspaceFit, /\.control-panel[^{}]*\{[^}]*overflow-y:\s*auto/s)
+  assert.match(fit, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 32px\)/s)
+  assert.match(fit, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 27px\)/s)
+  assert.match(fit, /\.control-panel \.movement-actions\s*\{[\s\S]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/s)
+  assert.match(fit, /\.control-panel-body > \.diagnostic-card\s*\{[\s\S]*flex: 0 0 68px !important/s)
+  assert.match(fit, /@container bot-operations \(max-width: 440px\)/)
+  assert.doesNotMatch(fit, /overflow-y:\s*auto/)
 })
 
 test('Bedrock world chat formats translation messages instead of showing raw translation keys', () => {
@@ -503,14 +496,12 @@ test('friend-world selection, guest reconnect and active Mods distinguish automa
   assert.ok(policy.includes('startsWith(\'適用済み\')'))
 })
 
-test('large movement controls and diagnostics stay visible without panel scrolling', () => {
+test('Bot operation viewport is fixed and every control remains inside it without scrolling', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const latest = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
-  const workspaceFit = styles.slice(styles.lastIndexOf('0.9.13: grow Bot controls naturally'))
-  assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 43px\)/s)
-  assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 38px\)/s)
-  assert.match(latest, /\.control-panel-body > \.diagnostic-card\s*\{[^}]*min-height: 96px/s)
-  assert.match(latest, /\.control-panel \.control-panel-body\s*\{[^}]*overflow: visible !important/s)
-  assert.match(workspaceFit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow-y: auto !important/s)
-  assert.doesNotMatch(workspaceFit, /\.control-panel[^{}]*\{[^}]*overflow-y:\s*auto/s)
+  const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
+  assert.match(fit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow: hidden !important/s)
+  assert.match(fit, /#dashboardGrid\[data-active-view="operations"\] > \[data-panel-id="control"\][\s\S]*height: 100% !important/s)
+  assert.match(fit, /\.control-panel \.control-layout\s*\{[\s\S]*min-height: 0 !important/s)
+  assert.match(fit, /\.control-panel \.movement-card,[\s\S]*height: 100% !important/s)
+  assert.doesNotMatch(fit, /overflow-y:\s*auto/)
 })
