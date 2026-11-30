@@ -110,7 +110,9 @@ function validateSkinLoginData (skinData) {
     }
   }
 
-  return { ...skinData, SkinGeometryDataEngineVersion: geometryVersion }
+  // TrustedSkinFlag belongs to the in-world PlayerSkinPacket, not the Login ClientData JWT.
+  const { TrustedSkinFlag, ...loginClientData } = skinData
+  return { ...loginClientData, SkinGeometryDataEngineVersion: geometryVersion }
 }
 
 module.exports = { extractDisconnectReason, isSkinRejectionReason, validateSkinLoginData }
