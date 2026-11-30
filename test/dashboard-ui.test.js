@@ -90,15 +90,15 @@ test('Bot cards use shrink-safe rows and wrap their actions in narrow management
   assert.match(styles, /@container bot-management \(max-width:\s*235px\)/)
 })
 
-test('Bot operation panel keeps its frame fixed while the contents scroll inside it', () => {
+test('Bot operation panel grows to fit its controls without an inner scrollbar', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const fit = styles.slice(styles.lastIndexOf('0.9.11: bounded Bot operation body'))
-  assert.ok(html.includes('class="control-top-layout"'))
-  assert.ok(html.includes('class="control-panel-scroll"'))
-  assert.match(fit, /#dashboardGrid > \.control-panel[\s\S]*overflow: hidden !important/)
-  assert.match(fit, /\.control-panel \.control-panel-scroll\s*\{[\s\S]*overflow-y: auto;/s)
-  assert.match(fit, /flex: 1 1 0;/)
-  assert.match(fit, /overscroll-behavior: contain;/)
+  const fit = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
+  assert.ok(html.includes('class="control-panel-body"'))
+  assert.equal(html.includes('control-panel-scroll'), false)
+  assert.match(fit, /#dashboardGrid > \.control-panel[\s\S]*height: auto !important/)
+  assert.match(fit, /\.control-panel \.control-panel-body\s*\{[\s\S]*overflow: visible !important;/s)
+  assert.match(fit, /flex: 0 0 auto;/)
+  assert.doesNotMatch(fit, /overflow-y:\s*auto/)
 })
 
 
@@ -372,23 +372,18 @@ test('PlayerSkin queue insertion is reported as pending server acceptance, not a
   assert.ok(rendererSource.includes('サーバー受理・表示は未確認'))
 })
 
-test('movement and diagnostics stay enlarged in a short Bot operation panel', () => {
+test('movement controls and diagnostics expand naturally in the Bot operation panel', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const latest = styles.slice(styles.lastIndexOf('0.9.11: bounded Bot operation body'))
-  assert.ok(html.includes('class="control-panel-scroll"'))
+  const latest = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
+  assert.ok(html.includes('class="control-panel-body"'))
   assert.ok(latest.includes('.control-panel .dpad {'))
   assert.ok(latest.includes('grid-template-columns: repeat(3, 43px);'))
   assert.ok(latest.includes('grid-template-rows: repeat(3, 38px);'))
   assert.ok(latest.includes('.control-panel .goto-form .field input {'))
   assert.ok(latest.includes('height: 35px;'))
-  assert.ok(latest.includes('flex: 0 0 96px !important;'))
-  assert.ok(latest.includes('flex: 1 0 215px !important;'))
-  assert.ok(latest.includes('min-height: 215px !important;'))
-  assert.ok(latest.includes('overflow-y: auto;'))
-  assert.ok(latest.includes('#dashboardGrid > .control-panel'))
-  assert.ok(latest.includes('container-name: bot-operations;'))
-  assert.ok(latest.includes('@container bot-operations (max-width: 440px)'))
-  assert.ok(latest.includes('overflow: hidden !important;'))
+  assert.match(latest, /\.control-panel \.control-layout\s*\{[^}]*flex: 0 0 auto !important;/s)
+  assert.match(latest, /\.control-panel-body > \.diagnostic-card\s*\{[^}]*flex: 0 0 auto !important;/s)
+  assert.doesNotMatch(latest, /overflow-y:\s*auto/)
 })
 
 test('Bedrock world chat formats translation messages instead of showing raw translation keys', () => {
@@ -502,11 +497,12 @@ test('friend-world selection, guest reconnect and active Mods distinguish automa
   assert.ok(policy.includes('startsWith(\'適用済み\')'))
 })
 
-test('large movement controls and diagnostic content stay inside the scrollable Bot panel', () => {
+test('large movement controls and diagnostics stay visible without panel scrolling', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const latest = styles.slice(styles.lastIndexOf('0.9.11: bounded Bot operation body'))
+  const latest = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
   assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 43px\)/s)
   assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 38px\)/s)
-  assert.match(latest, /\.control-panel-scroll > \.diagnostic-card\s*\{[^}]*96px/s)
-  assert.match(latest, /\.control-panel \.control-panel-scroll\s*\{[^}]*overflow-y: auto/s)
+  assert.match(latest, /\.control-panel-body > \.diagnostic-card\s*\{[^}]*min-height: 96px/s)
+  assert.match(latest, /\.control-panel \.control-panel-body\s*\{[^}]*overflow: visible !important/s)
+  assert.doesNotMatch(latest, /overflow-y:\s*auto/)
 })
