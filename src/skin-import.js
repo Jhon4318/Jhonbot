@@ -273,7 +273,7 @@ function clientSkinToPlayerSkin (clientSkin) {
       expression_type: enumValue(frame.expression_type ?? frame.AnimationExpression ?? frame.ExpressionType, ['Linear', 'Blinking'])
     }
   })
-  const trustedValue = clientSkin.TrustedSkin ?? clientSkin.TrustedSkinFlag
+  const trustedValue = clientSkin.TrustedSkinFlag ?? clientSkin.TrustedSkin
   const trustedText = String(trustedValue ?? '').trim().toLowerCase()
   const trustedSkinFlag = trustedValue === true || trustedText === 'true' || trustedText === '1'
     ? 'True'
@@ -488,7 +488,9 @@ function importSkinEntries (inputEntries) {
     PremiumSkin: personaBin ? personaBin.premiumSkin === true : embeddedSkin?.PremiumSkin === true,
     CapeOnClassicSkin: personaBin ? personaBin.capeOnClassicSkin === true : embeddedSkin?.CapeOnClassicSkin === true,
     PrimaryUser: personaBin ? personaBin.primaryUser === true : embeddedSkin?.PrimaryUser !== false,
-    TrustedSkin: personaBin ? personaBin.trustedSkin : (embeddedSkin?.TrustedSkin ?? true),
+    // Login ClientData keeps TrustedSkin as a boolean; PlayerSkinPacket uses TrustedSkinFlag.
+    TrustedSkin: personaBin ? personaBin.trustedSkin === 'True' : (embeddedSkin?.TrustedSkin !== false),
+    TrustedSkinFlag: personaBin?.trustedSkin || String(embeddedSkin?.TrustedSkinFlag || ''),
     OverrideSkin: personaBin ? personaBin.overrideSkin !== false : embeddedSkin?.OverrideSkin !== false,
     ProfileHash: personaBin?.profileHash || String(embeddedSkin?.ProfileHash || '')
   }
