@@ -273,7 +273,7 @@ function clientSkinToPlayerSkin (clientSkin) {
       expression_type: enumValue(frame.expression_type ?? frame.AnimationExpression ?? frame.ExpressionType, ['Linear', 'Blinking'])
     }
   })
-  const trustedValue = clientSkin.TrustedSkinFlag ?? clientSkin.TrustedSkin
+  const trustedValue = clientSkin.TrustedSkinFlag || clientSkin.TrustedSkin
   const trustedText = String(trustedValue ?? '').trim().toLowerCase()
   const trustedSkinFlag = trustedValue === true || trustedText === 'true' || trustedText === '1'
     ? 'True'
