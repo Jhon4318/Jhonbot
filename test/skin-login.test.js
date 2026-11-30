@@ -52,6 +52,14 @@ test('preserves an already normalized GeometryDataEngineVersion for the Login cl
   assert.equal(validated.SkinGeometryDataEngineVersion, '1.14.0')
 })
 
+test('keeps PlayerSkin TrustedSkinFlag out of the Login ClientData JWT while preserving the saved skin record', () => {
+  const skin = validSkin()
+  skin.TrustedSkinFlag = 'True'
+  const validated = validateSkinLoginData(skin)
+  assert.equal(Object.prototype.hasOwnProperty.call(validated, 'TrustedSkinFlag'), false)
+  assert.equal(skin.TrustedSkinFlag, 'True')
+})
+
 test('rejects mismatched texture byte counts before attempting login', () => {
   const skin = validSkin()
   skin.SkinData = Buffer.alloc(12).toString('base64')
