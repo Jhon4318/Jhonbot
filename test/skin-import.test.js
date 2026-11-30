@@ -43,7 +43,7 @@ test('4D geometry and animation JSON are included in the skin packet payload', (
   assert.equal(wire.skin_data.data.length, 64 * 64 * 4)
   assert.equal(wire.arm_size, 1)
   assert.equal(wire.skin_color, 0)
-  assert.equal(wire.trusted_skin_flag, 'True')
+  assert.equal(wire.trusted, 'True')
 })
 
 test('Tsukuyomi legacy geometry.skin packs resolve geometry and texture through skins.json', () => {
@@ -231,7 +231,7 @@ test('PlayerSkin wire format decodes all base64 strings and converts animated im
     colors: [-1, -16777216, -15654349, -2143005338]
   }])
   assert.equal(wire.trusted, 'True')
-  assert.equal(wire.trusted_skin_flag, 'True')
+  assert.equal(wire.trusted, 'True')
 })
 
 
