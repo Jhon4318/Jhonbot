@@ -1983,7 +1983,10 @@ function sendPlayerSkinPacket (bot, agent, oldSkinName = '') {
     throw new Error('Xbox認証で取得したプレイヤーUUIDを確認できません。')
   }
   const validated = validateSkinLoginData(bot.skinData)
-  const serializedSkin = clientSkinToPlayerSkin(validated)
+  const serializedSkin = clientSkinToPlayerSkin({
+    ...validated,
+    TrustedSkinFlag: bot.skinData.TrustedSkinFlag
+  })
   const packetParams = {
     uuid,
     skin: serializedSkin,
