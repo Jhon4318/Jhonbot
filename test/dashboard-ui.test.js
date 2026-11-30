@@ -375,6 +375,7 @@ test('PlayerSkin queue insertion is reported as pending server acceptance, not a
 test('movement controls and diagnostics expand naturally in the Bot operation panel', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
   const latest = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
+  const workspaceFit = styles.slice(styles.lastIndexOf('0.9.13: grow Bot controls naturally'))
   assert.ok(html.includes('class="control-panel-body"'))
   assert.ok(latest.includes('.control-panel .dpad {'))
   assert.ok(latest.includes('grid-template-columns: repeat(3, 43px);'))
@@ -383,7 +384,10 @@ test('movement controls and diagnostics expand naturally in the Bot operation pa
   assert.ok(latest.includes('height: 35px;'))
   assert.match(latest, /\.control-panel \.control-layout\s*\{[^}]*flex: 0 0 auto !important;/s)
   assert.match(latest, /\.control-panel-body > \.diagnostic-card\s*\{[^}]*flex: 0 0 auto !important;/s)
-  assert.doesNotMatch(latest, /overflow-y:\s*auto/)
+  assert.match(workspaceFit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow-y: auto !important/s)
+  assert.match(workspaceFit, /\[data-panel-id="control"\][\s\S]*height: auto !important/s)
+  assert.match(workspaceFit, /\.control-panel \.control-layout\s*\{[^}]*grid-auto-rows: max-content !important/s)
+  assert.doesNotMatch(workspaceFit, /\.control-panel[^{}]*\{[^}]*overflow-y:\s*auto/s)
 })
 
 test('Bedrock world chat formats translation messages instead of showing raw translation keys', () => {
@@ -500,9 +504,11 @@ test('friend-world selection, guest reconnect and active Mods distinguish automa
 test('large movement controls and diagnostics stay visible without panel scrolling', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
   const latest = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
+  const workspaceFit = styles.slice(styles.lastIndexOf('0.9.13: grow Bot controls naturally'))
   assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 43px\)/s)
   assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 38px\)/s)
   assert.match(latest, /\.control-panel-body > \.diagnostic-card\s*\{[^}]*min-height: 96px/s)
   assert.match(latest, /\.control-panel \.control-panel-body\s*\{[^}]*overflow: visible !important/s)
-  assert.doesNotMatch(latest, /overflow-y:\s*auto/)
+  assert.match(workspaceFit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow-y: auto !important/s)
+  assert.doesNotMatch(workspaceFit, /\.control-panel[^{}]*\{[^}]*overflow-y:\s*auto/s)
 })

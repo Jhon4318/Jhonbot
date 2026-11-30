@@ -3126,3 +3126,48 @@ main#dashboardGrid{flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* 0.9.13: grow Bot controls naturally and scroll the workspace, never the control panel. */
+#dashboardGrid[data-active-view="operations"] {
+  grid-template-rows: max-content !important;
+  align-content: start !important;
+  align-items: start !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+#dashboardGrid[data-active-view="operations"] > [data-panel-id="control"],
+#dashboardGrid[data-active-view="operations"] > [data-panel-id="interaction"] {
+  height: auto !important;
+  min-height: min-content !important;
+  max-height: none !important;
+  align-self: start;
+}
+#dashboardGrid[data-active-view="operations"] > [data-panel-id="control"] {
+  overflow: visible !important;
+}
+.control-panel .control-layout {
+  min-height: 0 !important;
+  grid-auto-rows: max-content !important;
+}
+.control-panel .movement-card,
+.control-panel .goto-card {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+@media (max-width: 720px) {
+  #dashboardGrid[data-active-view="operations"] {
+    grid-template-rows: max-content max-content !important;
+  }
+  #dashboardGrid[data-active-view="operations"] > [data-panel-id="control"],
+  #dashboardGrid[data-active-view="operations"] > [data-panel-id="interaction"] {
+    grid-column: 1 / -1 !important;
+  }
+  #dashboardGrid[data-active-view="operations"] > [data-panel-id="control"] {
+    grid-row: 1;
+  }
+  #dashboardGrid[data-active-view="operations"] > [data-panel-id="interaction"] {
+    grid-row: 2;
+  }
+}
