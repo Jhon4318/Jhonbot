@@ -273,9 +273,24 @@ function syntheticTsukuyomiPersonaBin (skinIdValue = 'persona-test-skin-4d') {
   }
   const version = Buffer.from('1.14.0')
   const profileHash = Buffer.alloc(32, 0x5a).toString('base64')
+  const pieceId = Buffer.from('01234567-89ab-cdef-0123-456789abcdef')
+  const packId = Buffer.from('00112233445566778899aabbccddeeff', 'hex')
+  const personaPiece = Buffer.concat([
+    Buffer.from([pieceId.length]), pieceId,
+    Buffer.from([7, 0, 0, 0]), packId,
+    Buffer.from([1, 0])
+  ])
+  const tintColor = Buffer.from([0x11, 0x22, 0x33, 0xff])
+  const tintEntry = (name) => Buffer.concat([
+    Buffer.from([Buffer.byteLength(name)]),
+    Buffer.from(name),
+    Buffer.concat([tintColor, tintColor, tintColor, tintColor])
+  ])
   const personaTail = Buffer.concat([
     Buffer.from([0, 0, skinId.length]), skinId,
-    Buffer.from([0, 0x11, 0x22, 0x33, 0xff, 0, 0]), // terminator, skin color, no pieces, no tints
+    Buffer.from([0, 0x11, 0x22, 0x33, 0xff, 1]), // terminator, skin color, one Persona piece
+    personaPiece,
+    Buffer.from([3]), tintEntry('mouth'), tintEntry('eyes'), tintEntry('hair'),
     Buffer.from([0, 1, 0, 1, 0]), // Premium, Persona, CapeOnClassic, PrimaryUser, OverridesPlayerAppearance
     varInt(Buffer.byteLength('true')), Buffer.from('true'),
     varInt(Buffer.byteLength(profileHash)), Buffer.from(profileHash)
@@ -317,6 +332,10 @@ test('imports the actual Tsukuyomi Persona BIN layout including its 4D geometry 
   assert.equal(imported.skinData.TrustedSkin, true)
   assert.equal(imported.skinData.TrustedSkinFlag, 'True')
   assert.equal(imported.skinData.ProfileHash, sample.profileHash)
+  assert.equal(imported.skinData.PersonaPieces.length, 1)
+  assert.equal(imported.skinData.PersonaPieces[0].PieceId, '01234567-89ab-cdef-0123-456789abcdef')
+  assert.equal(imported.skinData.PieceTintColors.length, 3)
+  assert.deepEqual(imported.skinData.PieceTintColors.map(entry => entry.PieceType), ['persona_mouth', 'persona_eyes', 'persona_hair'])
   assert.deepEqual(JSON.parse(Buffer.from(imported.skinData.SkinResourcePatch, 'base64').toString()), sample.resourcePatch)
   assert.deepEqual(JSON.parse(Buffer.from(imported.skinData.SkinGeometryData, 'base64').toString()), sample.geometry)
   assert.equal(imported.skinData.SkinGeometryDataEngineVersion, '1.14.0')
