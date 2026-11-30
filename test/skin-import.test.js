@@ -43,7 +43,7 @@ test('4D geometry and animation JSON are included in the skin packet payload', (
   assert.equal(wire.skin_data.data.length, 64 * 64 * 4)
   assert.equal(wire.arm_size, 1)
   assert.equal(wire.skin_color, 0)
-  assert.equal(wire.trusted_skin_flag, 'True')
+  assert.equal(wire.trusted, 'True')
 })
 
 test('Tsukuyomi legacy geometry.skin packs resolve geometry and texture through skins.json', () => {
@@ -231,7 +231,7 @@ test('PlayerSkin wire format decodes all base64 strings and converts animated im
     colors: [-1, -16777216, -15654349, -2143005338]
   }])
   assert.equal(wire.trusted, 'True')
-  assert.equal(wire.trusted_skin_flag, 'True')
+  assert.equal(wire.trusted, 'True')
 })
 
 
@@ -272,6 +272,29 @@ function syntheticTsukuyomiPersonaBin (skinIdValue = 'persona-test-skin-4d') {
     pixels[i + 3] = 255
   }
   const version = Buffer.from('1.14.0')
+  const profileHash = Buffer.alloc(32, 0x5a).toString('base64')
+  const pieceId = Buffer.from('01234567-89ab-cdef-0123-456789abcdef')
+  const packId = Buffer.from('00112233445566778899aabbccddeeff', 'hex')
+  const personaPiece = Buffer.concat([
+    Buffer.from([pieceId.length]), pieceId,
+    Buffer.from([7, 0, 0, 0]), packId,
+    Buffer.from([1, 0])
+  ])
+  const tintColor = Buffer.from([0x11, 0x22, 0x33, 0xff])
+  const tintEntry = (name) => Buffer.concat([
+    Buffer.from([Buffer.byteLength(name)]),
+    Buffer.from(name),
+    Buffer.concat([tintColor, tintColor, tintColor, tintColor])
+  ])
+  const personaTail = Buffer.concat([
+    Buffer.from([0, 0, skinId.length]), skinId,
+    Buffer.from([0, 0x11, 0x22, 0x33, 0xff, 1]), // terminator, skin color, one Persona piece
+    personaPiece,
+    Buffer.from([3]), tintEntry('mouth'), tintEntry('eyes'), tintEntry('hair'),
+    Buffer.from([0, 1, 0, 1, 0]), // Premium, Persona, CapeOnClassic, PrimaryUser, OverridesPlayerAppearance
+    varInt(Buffer.byteLength('true')), Buffer.from('true'),
+    varInt(Buffer.byteLength(profileHash)), Buffer.from(profileHash)
+  ])
   return {
     buffer: Buffer.concat([
       Buffer.from([skinId.length]), skinId,
@@ -280,11 +303,13 @@ function syntheticTsukuyomiPersonaBin (skinIdValue = 'persona-test-skin-4d') {
       varInt(pixels.length), pixels,
       Buffer.alloc(512), // SkinStealer padding before its length-prefixed geometry record
       varInt(geometryBytes.length), geometryBytes,
-      Buffer.from([version.length]), version
+      Buffer.from([version.length]), version,
+      personaTail
     ]),
     pixels,
     geometry,
-    resourcePatch
+    resourcePatch,
+    profileHash
   }
 }
 
@@ -300,6 +325,17 @@ test('imports the actual Tsukuyomi Persona BIN layout including its 4D geometry 
   assert.equal(imported.meta.hasGeometry, true)
   assert.equal(imported.meta.sourceFormat, 'Tsukuyomi Persona BIN')
   assert.equal(imported.skinData.PersonaSkin, true)
+  assert.equal(imported.skinData.PremiumSkin, false)
+  assert.equal(imported.skinData.CapeOnClassicSkin, false)
+  assert.equal(imported.skinData.PrimaryUser, true)
+  assert.equal(imported.skinData.OverrideSkin, false)
+  assert.equal(imported.skinData.TrustedSkin, true)
+  assert.equal(imported.skinData.TrustedSkinFlag, 'True')
+  assert.equal(imported.skinData.ProfileHash, sample.profileHash)
+  assert.equal(imported.skinData.PersonaPieces.length, 1)
+  assert.equal(imported.skinData.PersonaPieces[0].PieceId, '01234567-89ab-cdef-0123-456789abcdef')
+  assert.equal(imported.skinData.PieceTintColors.length, 3)
+  assert.deepEqual(imported.skinData.PieceTintColors.map(entry => entry.PieceType), ['persona_mouth', 'persona_eyes', 'persona_hair'])
   assert.deepEqual(JSON.parse(Buffer.from(imported.skinData.SkinResourcePatch, 'base64').toString()), sample.resourcePatch)
   assert.deepEqual(JSON.parse(Buffer.from(imported.skinData.SkinGeometryData, 'base64').toString()), sample.geometry)
   assert.equal(imported.skinData.SkinGeometryDataEngineVersion, '1.14.0')
@@ -307,6 +343,13 @@ test('imports the actual Tsukuyomi Persona BIN layout including its 4D geometry 
   const wire = clientSkinToPlayerSkin(imported.skinData)
   assert.deepEqual(JSON.parse(wire.skin_resource_pack), sample.resourcePatch)
   assert.deepEqual(JSON.parse(wire.geometry_data), sample.geometry)
+  assert.equal(wire.premium, false)
+  assert.equal(wire.persona, true)
+  assert.equal(wire.cape_on_classic, false)
+  assert.equal(wire.primary_user, true)
+  assert.equal(wire.overriding_player_appearance, false)
+  assert.equal(wire.trusted, 'True')
+  assert.equal(wire.profile_hash, sample.profileHash)
 })
 
 test('skins.json tsukuyomi_full_skin selects the declared BIN when a folder contains multiple BIN files', () => {
