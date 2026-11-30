@@ -1649,7 +1649,7 @@ importSkinButton.addEventListener('click', async () => {
       renderSkinPanel(result.bot)
     }
     if (result?.appliedLive) {
-      showToast('接続を維持したままスキンを変更しました。4D表示はサーバー側の対応に依存します。')
+      showToast('PlayerSkinPacketを送信キューに追加しました（サーバー受理・表示は未確認）。')
     } else if (result?.applyError) {
       showToast('スキンは保存されましたが即時送信できませんでした: ' + result.applyError)
     } else {
@@ -1677,7 +1677,7 @@ skinHistoryButtons.addEventListener('click', async (event) => {
       renderBotModulesPanel(false)
       renderSkinPanel(result.bot)
     }
-    if (result?.appliedLive) showToast('最近使ったスキンに、接続を維持したまま変更しました。')
+    if (result?.appliedLive) showToast('最近使ったスキンのPlayerSkinPacketを送信キューに追加しました（サーバー受理は未確認）。')
     else if (result?.applyError) showToast('スキンは保存されましたが即時送信できませんでした: ' + result.applyError)
     else showToast('スキンを切り替えました。次回ワールド参加後に自動適用します。')
   } catch (error) {
