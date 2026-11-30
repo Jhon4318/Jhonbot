@@ -90,15 +90,17 @@ test('Bot cards use shrink-safe rows and wrap their actions in narrow management
   assert.match(styles, /@container bot-management \(max-width:\s*235px\)/)
 })
 
-test('Bot operation panel grows to fit its controls without an inner scrollbar', () => {
+test('Bot operation panel grows naturally while only the workspace owns vertical scrolling', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
   const fit = styles.slice(styles.lastIndexOf('0.9.12: Bot operation content'))
+  const workspaceFit = styles.slice(styles.lastIndexOf('0.9.13: grow Bot controls naturally'))
   assert.ok(html.includes('class="control-panel-body"'))
   assert.equal(html.includes('control-panel-scroll'), false)
   assert.match(fit, /#dashboardGrid > \.control-panel[\s\S]*height: auto !important/)
   assert.match(fit, /\.control-panel \.control-panel-body\s*\{[\s\S]*overflow: visible !important;/s)
   assert.match(fit, /flex: 0 0 auto;/)
-  assert.doesNotMatch(fit, /overflow-y:\s*auto/)
+  assert.match(workspaceFit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow-y: auto !important/s)
+  assert.doesNotMatch(workspaceFit, /\.control-panel[^{}]*\{[^}]*overflow-y:\s*auto/s)
 })
 
 
