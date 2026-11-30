@@ -384,6 +384,8 @@ test('movement and diagnostics stay enlarged in a short Bot operation panel', ()
   assert.ok(latest.includes('min-height: 215px !important;'))
   assert.ok(latest.includes('overflow-y: auto;'))
   assert.ok(latest.includes('#dashboardGrid > .control-panel'))
+  assert.ok(latest.includes('container-name: bot-operations;'))
+  assert.ok(latest.includes('@container bot-operations (max-width: 440px)'))
   assert.ok(latest.includes('overflow: hidden !important;'))
 })
 
