@@ -47,7 +47,7 @@ try {
 }
 const util = require('node:util')
 const { Vec3 } = require('vec3')
-const { randomUUID } = require('node:crypto')
+const { randomUUID, createHash } = require('node:crypto')
 const mineflayer = require('mineflayer')
 const bedrockProtocol = require('bedrock-protocol')
 const { Authflow, Titles } = require('prismarine-auth')
@@ -1305,7 +1305,7 @@ async function connectBot (botId, options = {}) {
     if (bot.skinData && !bot.skinFallbackActive) {
       try {
         sendPlayerSkinPacket(bot, agent)
-        pushLog(`${bot.label}: スキン「${bot.skinMeta?.name || 'カスタムスキン'}」を接続を維持したまま適用しました。`, 'success', bot.id)
+        pushLog(`${bot.label}: PlayerSkinPacketを送信キューに追加しました（サーバー受理・表示は未確認）。`, 'info', bot.id)
       } catch (error) {
         writeDiagnosticLog(`[skin-apply-on-spawn] bot=${bot.id} ${describeFailure(error)}`)
         pushLog(`${bot.label}: 保存済みスキンを適用できませんでした: ${safeErrorMessage(error)}`, 'warning', bot.id)
@@ -1363,6 +1363,12 @@ async function connectBot (botId, options = {}) {
   })
   agent.on('end', (reason) => {
     if (bot.agent !== agent) return
+    const skinTrace = bot.lastSkinPacketTrace
+    if (skinTrace?.agent === agent) {
+      const ageMs = Math.max(0, Date.now() - skinTrace.queuedAt)
+      writeDiagnosticLog(`[skin-packet-lifecycle] bot=${bot.id} event=connection-end ageMs=${ageMs} serverDisconnect=${bot.lastServerDisconnectReason || 'none'} source=${skinTrace.sourceFormat} packetBytes=${skinTrace.packetBytes} packetSha256=${skinTrace.packetHash}`)
+      bot.lastSkinPacketTrace = null
+    }
     const wasConnected = bot.hasJoinedWorld || bot.status === 'connected'
     const moduleResumeState = captureModuleResumeState(bot)
     if (bot.manualDisconnect) bot.resumeModulesAfterReconnect = null
@@ -1978,17 +1984,32 @@ function sendPlayerSkinPacket (bot, agent, oldSkinName = '') {
   }
   const validated = validateSkinLoginData(bot.skinData)
   const serializedSkin = clientSkinToPlayerSkin(validated)
-  client.queue('player_skin', {
+  const packetParams = {
     uuid,
     skin: serializedSkin,
     skin_name: String(bot.skinMeta?.name || 'Jhonbot Custom Skin').slice(0, 128),
     old_skin_name: String(oldSkinName || '').slice(0, 128)
-  })
+  }
+  const queueLengthBefore = Array.isArray(client.sendQ) ? client.sendQ.length : null
+  client.queue('player_skin', packetParams)
+  const queueLengthAfter = Array.isArray(client.sendQ) ? client.sendQ.length : null
+  const queueAdded = queueLengthBefore != null && queueLengthAfter != null && queueLengthAfter > queueLengthBefore
+  const queuedBuffer = queueAdded ? client.sendQ[client.sendQ.length - 1] : null
+  const packetBytes = Buffer.isBuffer(queuedBuffer) ? queuedBuffer.length : 0
+  const packetHash = Buffer.isBuffer(queuedBuffer)
+    ? createHash('sha256').update(queuedBuffer).digest('hex')
+    : 'unavailable'
+  const sourceFormat = String(bot.skinMeta?.sourceFormat || 'unknown')
+  const geometryBytes = Buffer.byteLength(String(serializedSkin.geometry_data || ''), 'utf8')
+  const skinImageBytes = Buffer.isBuffer(serializedSkin.skin_data?.data) ? serializedSkin.skin_data.data.length : 0
+  const queuedAt = Date.now()
+  bot.lastServerDisconnectReason = ''
+  bot.lastSkinPacketTrace = { agent, queuedAt, sourceFormat, packetBytes, packetHash }
+  writeDiagnosticLog(`[skin-packet] bot=${bot.id} stage=queued source=${sourceFormat} queueBefore=${queueLengthBefore ?? 'unknown'} queueAfter=${queueLengthAfter ?? 'unknown'} queueAdded=${queueAdded} packetBytes=${packetBytes} packetSha256=${packetHash} skinImage=${serializedSkin.skin_data?.width || 0}x${serializedSkin.skin_data?.height || 0}/${skinImageBytes} geometryId=${String(bot.skinMeta?.geometryId || 'unknown')} geometryBytes=${geometryBytes} persona=${String(serializedSkin.persona)} pieces=${serializedSkin.personal_pieces?.length || 0} tints=${serializedSkin.piece_tint_colors?.length || 0} premium=${String(serializedSkin.premium)} primaryUser=${String(serializedSkin.primary_user)} overridesAppearance=${String(serializedSkin.overriding_player_appearance)} trusted=${serializedSkin.trusted} profileHashLength=${String(serializedSkin.profile_hash || '').length} geometryVersion=${serializedSkin.geometry_data_version}`)
   bot.lastAppliedSkinName = String(bot.skinMeta?.name || 'Jhonbot Custom Skin')
   bot.lastAppliedSkinAt = new Date().toISOString()
-  return { uuid, skinName: bot.lastAppliedSkinName }
+  return { uuid, skinName: bot.lastAppliedSkinName, packetBytes, packetHash, sourceFormat }
 }
-
 async function applySkinDataToBot (bot, skinData, skinMeta) {
   if (!bot) throw new Error('Botが見つかりません。')
   validateSkinLoginData(skinData)
@@ -2014,7 +2035,7 @@ async function applySkinDataToBot (bot, skinData, skinMeta) {
   }
 
   if (appliedLive) {
-    pushLog(`${bot.label}: スキン「${bot.skinMeta.name}」を接続を維持したまま変更しました。サーバー側の表示対応は別途必要です。`, 'success', bot.id)
+    pushLog(`${bot.label}: PlayerSkinPacketを送信キューに追加しました（サーバー受理・表示は未確認）。`, 'info', bot.id)
   } else if (applyError) {
     pushLog(`${bot.label}: スキン「${bot.skinMeta.name}」を保存しましたが、即時送信できませんでした: ${applyError}`, 'warning', bot.id)
   } else {
