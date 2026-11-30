@@ -90,14 +90,15 @@ test('Bot cards use shrink-safe rows and wrap their actions in narrow management
   assert.match(styles, /@container bot-management \(max-width:\s*235px\)/)
 })
 
-test('Bot controls fit a fixed panel without a scroll bar', () => {
+test('Bot operation panel keeps its frame fixed while the contents scroll inside it', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const fit = styles.slice(styles.lastIndexOf('0.9.5: fixed Bot control layout'))
+  const fit = styles.slice(styles.lastIndexOf('0.9.11: bounded Bot operation body'))
   assert.ok(html.includes('class="control-top-layout"'))
-  assert.match(fit, /#dashboardGrid > \.control-panel[\s\S]*overflow-y: hidden !important/)
-  assert.match(fit, /\.control-top-layout\s*\{[^}]*display:\s*grid;/s)
-  assert.doesNotMatch(fit, /overflow-y:\s*auto/)
-  assert.doesNotMatch(fit, /scrollbar-gutter/)
+  assert.ok(html.includes('class="control-panel-scroll"'))
+  assert.match(fit, /#dashboardGrid > \.control-panel[\s\S]*overflow: hidden !important/)
+  assert.match(fit, /\.control-panel \.control-panel-scroll\s*\{[\s\S]*overflow-y: auto;/s)
+  assert.match(fit, /flex: 1 1 0;/)
+  assert.match(fit, /overscroll-behavior: contain;/)
 })
 
 
@@ -359,20 +360,29 @@ test('dashboard fit keeps inventory actions and chat composer visible while logs
 })
 
 
+test('PlayerSkin queue insertion is reported as pending server acceptance, not a completed skin change', () => {
+  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8')
+  const rendererSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8')
+  assert.ok(main.includes('[skin-packet] bot='))
+  assert.ok(main.includes('stage=queued'))
+  assert.ok(main.includes('[skin-packet-lifecycle]'))
+  assert.ok(main.includes('サーバー受理・表示は未確認'))
+  assert.ok(rendererSource.includes('サーバー受理・表示は未確認'))
+})
+
 test('movement and diagnostics stay enlarged in a short Bot operation panel', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const latest = styles.slice(styles.lastIndexOf('0.9.9: Recent skins'))
-  const shortHeight = latest.slice(latest.lastIndexOf('@media (max-height: 760px)'))
+  const latest = styles.slice(styles.lastIndexOf('0.9.11: bounded Bot operation body'))
+  assert.ok(html.includes('class="control-panel-scroll"'))
   assert.ok(latest.includes('.control-panel .dpad {'))
-  assert.ok(latest.includes('grid-template-columns: repeat(3, 39px);'))
+  assert.ok(latest.includes('grid-template-columns: repeat(3, 43px);'))
+  assert.ok(latest.includes('grid-template-rows: repeat(3, 38px);'))
   assert.ok(latest.includes('.control-panel .goto-form .field input {'))
-  assert.ok(latest.includes('height: 34px;'))
-  assert.ok(latest.includes('flex: 0 0 94px !important;'))
-  assert.ok(shortHeight.includes('flex: 1 1 215px !important;'))
-  assert.ok(shortHeight.includes('min-height: 215px !important;'))
-  assert.ok(shortHeight.includes('grid-template-columns: repeat(3, 43px);'))
-  assert.ok(!shortHeight.includes('flex: 0 0 auto !important'))
-  assert.ok(!shortHeight.includes('repeat(3, 31px)'))
+  assert.ok(latest.includes('height: 35px;'))
+  assert.ok(latest.includes('flex: 0 0 96px !important;'))
+  assert.ok(latest.includes('flex: 1 0 215px !important;'))
+  assert.ok(latest.includes('min-height: 215px !important;'))
+  assert.ok(latest.includes('overflow-y: auto;'))
   assert.ok(latest.includes('#dashboardGrid > .control-panel'))
   assert.ok(latest.includes('overflow: hidden !important;'))
 })
@@ -488,13 +498,11 @@ test('friend-world selection, guest reconnect and active Mods distinguish automa
   assert.ok(policy.includes('startsWith(\'適用済み\')'))
 })
 
-test('manual Bot controls remain non-scrollable after the compact layout rules', () => {
+test('large movement controls and diagnostic content stay inside the scrollable Bot panel', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
-  const fit = styles.slice(styles.lastIndexOf('0.9.5: fixed Bot control layout'))
-  assert.match(fit, /overflow-y: hidden !important/)
-  assert.doesNotMatch(fit, /overflow-y:\s*auto/)
-  const expanded = styles.slice(styles.lastIndexOf('0.9.6: use the available control-panel height'))
-  assert.match(expanded, /flex: 1 1 210px !important/)
-  assert.match(expanded, /grid-template-rows: repeat\(3, 31px\)/)
-  assert.match(expanded, /flex: 0 0 100px !important/)
+  const latest = styles.slice(styles.lastIndexOf('0.9.11: bounded Bot operation body'))
+  assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 43px\)/s)
+  assert.match(latest, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 38px\)/s)
+  assert.match(latest, /\.control-panel-scroll > \.diagnostic-card\s*\{[^}]*96px/s)
+  assert.match(latest, /\.control-panel \.control-panel-scroll\s*\{[^}]*overflow-y: auto/s)
 })
