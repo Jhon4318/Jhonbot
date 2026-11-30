@@ -2981,46 +2981,52 @@ main#dashboardGrid{flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:
   font-size: 9px;
 }
 
-/* 0.9.11: bounded Bot operation body with full-size controls and internal scrolling. */
+/* 0.9.12: Bot operation content expands naturally; no inner scrolling. */
 #dashboardGrid > .control-panel {
   container-type: inline-size;
   container-name: bot-operations;
   min-width: 0;
   min-height: 0;
+  height: auto !important;
+  max-height: none !important;
   display: flex;
   flex-direction: column;
-  overflow: hidden !important;
+  overflow: visible !important;
   padding: 9px;
   gap: 6px;
+}
+#dashboardGrid > .control-panel.panel-fixed-height {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 .control-panel > .panel-heading {
   flex: 0 0 auto;
   min-width: 0;
 }
-.control-panel .control-panel-scroll {
-  flex: 1 1 0;
+.control-panel .control-panel-body {
+  flex: 0 0 auto;
   min-width: 0;
-  min-height: 0;
+  min-height: auto;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 7px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #465675 transparent;
-  padding-right: 2px;
+  overflow: visible !important;
+  overscroll-behavior: auto;
+  padding-right: 0;
 }
 .control-panel .control-top-layout {
   flex: 0 0 auto;
   min-width: 0;
 }
 .control-panel .control-layout {
-  flex: 1 0 215px !important;
+  flex: 0 0 auto !important;
   min-width: 0;
   min-height: 215px !important;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-auto-rows: minmax(215px, auto);
   gap: 7px;
 }
 .control-panel .movement-card,
@@ -3062,7 +3068,6 @@ main#dashboardGrid{flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:
   margin-top: 6px;
   font-size: 8px;
   line-height: 1.35;
-  -webkit-line-clamp: 3;
 }
 .control-panel .movement-status {
   min-height: 24px;
@@ -3070,8 +3075,8 @@ main#dashboardGrid{flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:
   padding: 6px 7px;
   font-size: 9px;
 }
-.control-panel .control-panel-scroll > .diagnostic-card {
-  flex: 0 0 96px !important;
+.control-panel .control-panel-body > .diagnostic-card {
+  flex: 0 0 auto !important;
   min-width: 0;
   min-height: 96px !important;
   grid-template-columns: minmax(96px, .23fr) minmax(0, 1fr);
@@ -3095,30 +3100,28 @@ main#dashboardGrid{flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:
   }
 }
 @media (max-width: 640px) {
-  .control-panel .control-panel-scroll { gap: 6px; }
+  .control-panel .control-panel-body { gap: 6px; }
   .control-panel .control-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: minmax(215px, auto);
   }
   .control-panel .movement-card,
   .control-panel .goto-card { min-height: 215px; }
-  .control-panel .control-panel-scroll > .diagnostic-card {
-    flex-basis: 116px !important;
+  .control-panel .control-panel-body > .diagnostic-card {
     min-height: 116px !important;
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container bot-operations (max-width: 440px) {
-  .control-panel .control-panel-scroll { gap: 6px; }
+  .control-panel .control-panel-body { gap: 6px; }
   .control-panel .control-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: minmax(215px, auto);
   }
   .control-panel .movement-card,
   .control-panel .goto-card { min-height: 215px; }
-  .control-panel .control-panel-scroll > .diagnostic-card {
-    flex-basis: 116px !important;
+  .control-panel .control-panel-body > .diagnostic-card {
     min-height: 116px !important;
     grid-template-columns: minmax(0, 1fr);
   }
