@@ -3,7 +3,12 @@ const fs = require('node:fs')
 const path = require('node:path')
 const pkg = require('../package.json')
 const build = pkg.build || {}
-const mainSource = fs.readFileSync(require.resolve('../src/main.js'), 'utf8')
+// The main process is split across src/main.js (entry point) and src/main/*.js.
+const mainModuleDirectory = path.join(__dirname, '..', 'src', 'main')
+const mainSource = [
+  require.resolve('../src/main.js'),
+  ...fs.readdirSync(mainModuleDirectory).filter(name => name.endsWith('.js')).sort().map(name => path.join(mainModuleDirectory, name))
+].map(file => fs.readFileSync(file, 'utf8')).join('\n')
 const updatePackager = fs.readFileSync(path.join(__dirname, 'create-manual-update-package.ps1'), 'utf8')
 const updateApplier = fs.readFileSync(path.join(__dirname, 'Apply-Update.ps1'), 'utf8')
 const updateVerifier = fs.readFileSync(path.join(__dirname, 'verify-manual-update-package.ps1'), 'utf8')
@@ -36,6 +41,10 @@ assert.ok(build.files?.includes('scripts/**/*'), 'Application scripts must be pa
 assert.ok(build.files?.includes('!**/.jest-cache/**'), 'Disposable Jest transform caches must be excluded from application packages')
 assert.ok(updatePackager.includes('resources/app.asar'), 'Manual update package must include the application ASAR')
 assert.ok(updatePackager.includes('minimumSupportedVersion'), 'Manual update package must declare its minimum supported version')
+const updateConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'manual-update.config.json'), 'utf8'))
+assert.match(updateConfig.minimumSupportedVersion, /^\d+\.\d+\.\d+$/, 'manual-update.config.json must define minimumSupportedVersion as x.y.z')
+assert.ok(updatePackager.includes('manual-update.config.json'), 'Manual update packager must read the shared minimum version config')
+assert.ok(updateVerifier.includes('manual-update.config.json'), 'Manual update verifier must read the shared minimum version config')
 assert.ok(updateApplier.includes('app.asar'), 'Manual update applier must replace app.asar')
 assert.ok(updateApplier.includes('app.asar.backup'), 'Manual update applier must preserve a rollback copy')
 assert.ok(updateApplier.includes('Get-FileHash'), 'Manual update applier must verify the downloaded application payload')

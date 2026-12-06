@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { normalizeLookDirection, toMineflayerLookRadians, applyLookDirection } = require('../src/look-direction')
+const { normalizeLookDirection, toMineflayerLookRadians, applyLookDirection } = require('../src/lib/look-direction')
 
 test('validates degree-based yaw and pitch ranges', () => {
   assert.deepEqual(normalizeLookDirection({ yawDeg: -90, pitchDeg: 35.5 }), { yawDeg: -90, pitchDeg: 35.5 })

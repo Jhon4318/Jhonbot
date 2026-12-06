@@ -5,7 +5,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs/promises')
 const os = require('node:os')
 const path = require('node:path')
-const { readSettingsFile } = require('../src/settings-file')
+const { readSettingsFile } = require('../src/lib/settings-file')
 
 async function withTempSettings (run) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'jhonbot-settings-'))

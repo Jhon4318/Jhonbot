@@ -4,7 +4,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { PNG } = require('pngjs')
 const { zipSync } = require('fflate')
-const { importSkinEntries, clientSkinToPlayerSkin, decodeRawSkinBin } = require('../src/skin-import')
+const { importSkinEntries, clientSkinToPlayerSkin, decodeRawSkinBin } = require('../src/lib/skin-import')
 
 function pngBuffer (width = 64, height = 64) {
   return PNG.sync.write({ width, height, data: Buffer.alloc(width * height * 4, 255) })

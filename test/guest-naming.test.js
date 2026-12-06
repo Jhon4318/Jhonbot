@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { nextGuestSubClientId, resolveGuestLabel } = require('../src/guest-naming')
+const { nextGuestSubClientId, resolveGuestLabel } = require('../src/lib/guest-naming')
 
 test('assigns the first free SubClient slot in Tsukuyomi order', () => {
   const bots = [

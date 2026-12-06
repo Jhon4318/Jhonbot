@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { formatBedrockChatMessage, translate } = require('../src/chat-format')
+const { formatBedrockChatMessage, translate } = require('../src/lib/chat-format')
 
 test('formats Bedrock player joined and left translation keys instead of exposing raw keys', () => {
   assert.equal(formatBedrockChatMessage({ translate: 'multiplayer.player.joined', with: [{ text: 'Steve' }] }), 'Steve がワールドに参加しました')

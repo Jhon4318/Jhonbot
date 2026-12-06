@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { safeErrorMessage, isAllowedAuthUrl } = require('../src/runtime-guards')
+const { safeErrorMessage, isAllowedAuthUrl } = require('../src/lib/runtime-guards')
 
 test('safeErrorMessage handles Error, strings and unknown values', () => {
   assert.equal(safeErrorMessage(new Error('boom')), 'boom')

@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { normalizeSkinHistory, rememberSkin, skinFingerprint } = require('../src/skin-history')
+const { normalizeSkinHistory, rememberSkin, skinFingerprint } = require('../src/lib/skin-history')
 
 function skin (id) {
   return {

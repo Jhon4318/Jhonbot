@@ -1,0 +1,48 @@
+/* 0.2.0 movement controls */
+select { font: inherit; }
+.bot-server-info { min-width: 0; }
+.bot-position { margin-top: 5px; color: #77869d; font: 9px Consolas, monospace; }
+.control-select-row { display: grid; align-items: end; gap: 16px; margin-top: 18px; }
+.control-select-field select { width: 100%; height: 41px; padding: 0 11px; border-radius: 8px; border: 1px solid #354057; outline: none; background: #111722; color: var(--text); font-size: 12px; }
+.control-select-field select:focus { border-color: #877dff; box-shadow: 0 0 0 3px #877dff20; }
+.control-select-field select:disabled { opacity: .55; }
+.selected-bot-info { min-height: 41px; display: flex; align-items: center; color: #a7b4c9; background: #111722; border: 1px solid #2b374b; border-radius: 8px; padding: 0 13px; font: 10px Consolas, "Yu Gothic UI", monospace; overflow-wrap: anywhere; }
+.control-layout { display: grid; grid-template-columns: minmax(240px, .9fr) minmax(320px, 1.4fr); gap: 13px; margin-top: 16px; }
+.movement-card, .goto-card { border: 1px solid #303b50; background: rgba(16,22,33,.65); border-radius: 11px; padding: 16px; min-width: 0; }
+.subheading { display: flex; justify-content: space-between; align-items: center; color: #e0e8f7; font-size: 11px; font-weight: 750; gap: 10px; }
+.subheading span { font-size: 9px; color: #7d8ba3; font-weight: 400; }
+.dpad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 42px); gap: 6px; justify-content: center; margin: 18px auto 14px; touch-action: none; }
+.move-key { border: 1px solid #43516b; border-radius: 9px; background: linear-gradient(145deg, #2d3950, #202a3b); color: #eaf0fc; font-size: 19px; font-weight: 700; user-select: none; touch-action: none; }
+.move-key:hover:not(:disabled) { border-color: #9188ff; background: #353f5a; }
+.move-key.pressed, .action-key.pressed { background: #4d4a87; border-color: #aaa4ff; box-shadow: inset 0 0 0 1px #aaa4ff55, 0 0 14px #8278ff22; }
+.move-key:disabled, .action-key:disabled, .secondary-button:disabled { opacity: .4; cursor: not-allowed; }
+.dpad-spacer { display: block; }
+.stop-key { color: #ffb1b5; font-size: 16px; }
+.movement-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
+.action-key { min-height: 34px; border: 1px solid #43516b; border-radius: 8px; padding: 0 10px; background: #263247; color: #e5ecf9; font-size: 10px; user-select: none; touch-action: none; }
+.action-key kbd { margin-left: 5px; padding: 2px 4px; border: 1px solid #53617a; border-radius: 4px; color: #a9b6cc; font: 9px Consolas, monospace; }
+.secondary-button { border: 1px solid #596781; background: #293449; color: #e2e9f7; border-radius: 7px; padding: 7px 10px; font-size: 10px; }
+.goto-form { display: grid; grid-template-columns: repeat(3, minmax(55px, 1fr)) auto; align-items: end; gap: 9px; margin-top: 21px; }
+.goto-form .field input { height: 38px; }
+.goto-form .primary-button { min-height: 38px; padding: 0 13px; }
+.goto-note { margin-top: 14px; color: #8190a8; font-size: 10px; line-height: 1.7; }
+.movement-status { margin-top: 12px; padding: 8px 10px; border-radius: 7px; background: #141c2a; color: #b9c4d8; font-size: 10px; }
+@media (max-width: 900px) {
+  .control-layout { grid-template-columns: 1fr; }
+  .control-select-row { grid-template-columns: 1fr; }
+  .goto-form { grid-template-columns: repeat(3, minmax(50px, 1fr)); }
+  .goto-form .primary-button { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .subheading { align-items: flex-start; flex-direction: column; }
+  .selected-bot-info { min-height: 38px; }
+  .movement-card, .goto-card { padding: 13px; }
+}
+
+.diagnostic-card { margin-top: 13px; border: 1px solid #2b374b; border-radius: 10px; background: #111722; padding: 13px 15px; }
+.diagnostic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+.diagnostic-grid > div { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 9px 10px; border-radius: 7px; background: #171f2d; }
+.diagnostic-grid span { color: #8290a8; font-size: 9px; }
+.diagnostic-grid strong { color: #dce5f4; font: 600 11px Consolas, "Yu Gothic UI", monospace; overflow-wrap: anywhere; }
+.diagnostic-hint { margin: 10px 0 0; color: #8f9db4; font-size: 10px; line-height: 1.6; }
+@media (max-width: 600px) { .diagnostic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

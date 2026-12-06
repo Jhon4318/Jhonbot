@@ -1,0 +1,532 @@
+/* 0.9.5: fixed Bot control layout. Keep every operation visible without panel scrolling. */
+#dashboardGrid > .control-panel,
+.control-panel {
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+  overscroll-behavior: auto;
+}
+.control-panel::-webkit-scrollbar { display: none; }
+.control-panel .control-top-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: stretch;
+}
+.control-panel .selected-connection-card {
+  min-width: 0;
+  padding: 5px;
+  gap: 4px;
+}
+.control-panel .connection-summary {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.control-panel .connection-identity {
+  min-width: 0;
+  flex: 1 1 82px;
+  gap: 4px;
+}
+.control-panel .connection-identity strong { font-size: 9px; }
+.control-panel .connection-identity > span { font-size: 7px; }
+.control-panel .connection-action-buttons {
+  min-width: 0;
+  flex: 0 1 auto;
+  gap: 3px;
+}
+.control-panel .connection-action-buttons button {
+  min-height: 22px;
+  padding: 0 5px;
+  font-size: 7px;
+}
+.control-panel .connection-target-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin-top: 2px;
+}
+.control-panel .connection-target-field { gap: 2px; }
+.control-panel .connection-target-field span { font-size: 7px; }
+.control-panel .connection-target-field select {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 5px;
+  font-size: 8px;
+}
+.control-panel .connection-target-tools {
+  justify-content: flex-start;
+  gap: 3px;
+}
+.control-panel .connection-target-tools button {
+  min-height: 21px;
+  padding: 0 5px;
+  font-size: 7px;
+}
+.control-panel .connection-target-tools input {
+  height: 21px;
+  font-size: 7px;
+}
+.control-panel .connection-bot-detail {
+  min-height: 18px;
+  padding: 2px 5px;
+  font-size: 7px;
+}
+.control-panel .control-top-layout .control-select-mode-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 5px;
+}
+.control-panel .control-top-layout .control-select-mode-row > .field { gap: 2px; }
+.control-panel .control-top-layout .control-select-mode-row > .field > span { font-size: 7px; }
+.control-panel .control-top-layout .control-select-mode-row select {
+  width: 100%;
+  min-width: 0;
+  height: 25px;
+  min-height: 25px;
+  padding: 0 5px;
+  font-size: 8px;
+}
+.control-panel .control-top-layout .bot-mode-description {
+  margin: 0;
+  font-size: 7px;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.control-panel .movement-card,
+.control-panel .goto-card {
+  border-radius: 7px;
+}
+.control-panel .stop-key { font-size: 10px; }
+.control-panel > .diagnostic-card {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+}
+.control-panel > .diagnostic-card > .subheading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.control-panel .diagnostic-grid strong {
+  overflow-wrap: anywhere;
+}
+
+/* 0.9.6: use the available control-panel height for movement and diagnostics */
+.control-panel .control-layout {
+  align-items: stretch;
+}
+.control-panel .movement-actions {
+  flex-wrap: wrap;
+}
+.control-panel .movement-actions .action-key {
+  gap: 4px;
+}
+.control-panel > .diagnostic-card {
+  flex: 0 0 100px !important;
+  min-height: 100px !important;
+  grid-template-columns: minmax(92px, .22fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+}
+.control-panel > .diagnostic-card > .subheading {
+  justify-content: center;
+  gap: 4px;
+  font-size: 9px;
+  line-height: 1.25;
+}
+.control-panel > .diagnostic-card > .subheading span { font-size: 8px; }
+.control-panel .diagnostic-grid span {
+  line-height: 1.2;
+}
+.control-panel .diagnostic-grid strong {
+  line-height: 1.2;
+}
+@media (max-height: 760px) {
+  .control-panel .control-layout {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+  .control-panel .movement-card,
+  .control-panel .goto-card {
+    min-height: 0;
+    padding: 5px;
+  }
+  .control-panel > .diagnostic-card {
+    flex-basis: 72px !important;
+    min-height: 72px !important;
+    gap: 5px;
+    padding: 5px;
+  }
+}
+
+/* 0.9.9: Recent skins, destination editing, and a roomier in-panel control layout. */
+.skin-history-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 9px;
+}
+.skin-history-button {
+  max-width: 100%;
+  min-height: 27px;
+  padding: 4px 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+}
+.skin-history-button.active {
+  border-color: #8f86ec;
+  background: #3b365e;
+  color: #fff;
+}
+.skin-history-button:disabled:not(.active) { opacity: .45; }
+.server-form .server-signalling-field { grid-column: span 2; }
+.server-profile-actions .edit-server-button {
+  min-height: 26px;
+  padding: 3px 8px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.server-profile-actions .reset-server-key-button {
+  min-height: 26px;
+  padding: 3px 8px;
+  font-size: 9px;
+}
+
+/* 0.9.12: Bot operation content expands naturally; no inner scrolling. */
+#dashboardGrid > .control-panel {
+  container-type: inline-size;
+  container-name: bot-operations;
+  min-width: 0;
+  min-height: 0;
+  height: auto !important;
+  max-height: none !important;
+  display: flex;
+  flex-direction: column;
+  overflow: visible !important;
+  padding: 9px;
+  gap: 6px;
+}
+#dashboardGrid > .control-panel.panel-fixed-height {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.control-panel > .panel-heading {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.control-panel .control-panel-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-right: 0;
+}
+.control-panel .movement-actions .action-key {
+  min-height: 29px;
+  padding: 0 7px;
+  font-size: 8px;
+}
+.control-panel .movement-actions > .secondary-button {
+  min-height: 28px;
+  padding: 0 7px;
+  font-size: 8px;
+}
+.control-panel .diagnostic-grid span { font-size: 8px; }
+.control-panel .diagnostic-grid strong { font-size: 10px; }
+
+@media (max-width: 920px) {
+  .control-panel .control-layout {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: 6px;
+  }
+}
+@media (max-width: 640px) {
+  .control-panel .control-panel-body { gap: 6px; }
+  .control-panel .control-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(215px, auto);
+  }
+  .control-panel .movement-card,
+  .control-panel .goto-card { min-height: 215px; }
+  .control-panel .control-panel-body > .diagnostic-card {
+    min-height: 116px !important;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container bot-operations (max-width: 440px) {
+  .control-panel .control-panel-body { gap: 6px; }
+}
+
+
+/* 0.9.14: fixed-height operations workspace; no workspace or Bot-control scrolling. */
+#dashboardGrid[data-active-view="operations"] {
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+}
+#dashboardGrid[data-active-view="operations"] > [data-panel-id="control"],
+#dashboardGrid[data-active-view="operations"] > [data-panel-id="interaction"] {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  align-self: stretch !important;
+}
+#dashboardGrid[data-active-view="operations"] > [data-panel-id="control"] {
+  overflow: hidden !important;
+}
+#dashboardGrid[data-active-view="operations"] > .control-panel {
+  padding: 7px !important;
+  gap: 4px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+}
+.control-panel,
+.control-panel::-webkit-scrollbar {
+  scrollbar-width: none;
+}
+.control-panel .control-panel-body {
+  flex: 1 1 0 !important;
+  min-width: 0;
+  min-height: 0 !important;
+  height: 0 !important;
+  gap: 4px !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  padding: 0 !important;
+}
+.control-panel .control-top-layout {
+  flex: 0 0 auto !important;
+  min-width: 0;
+  gap: 4px !important;
+}
+.control-panel .control-layout {
+  flex: 1 1 0 !important;
+  min-width: 0;
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr) !important;
+  gap: 5px !important;
+  margin-top: 0 !important;
+}
+.control-panel .movement-card,
+.control-panel .goto-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 6px !important;
+  overflow: hidden !important;
+}
+.control-panel .movement-card .subheading,
+.control-panel .goto-card .subheading {
+  flex: 0 0 auto;
+  min-width: 0;
+  font-size: 9px !important;
+  line-height: 1.15;
+  gap: 3px;
+}
+.control-panel .movement-card .subheading span,
+.control-panel .goto-card .subheading span {
+  font-size: 7px !important;
+}
+.control-panel .dpad {
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, 32px) !important;
+  grid-template-rows: repeat(3, 27px) !important;
+  gap: 3px !important;
+  margin: 4px auto !important;
+}
+.control-panel .move-key {
+  min-width: 0;
+  border-radius: 5px;
+  font-size: 13px !important;
+}
+.control-panel .movement-actions {
+  display: grid !important;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: stretch;
+  align-content: start;
+  gap: 3px !important;
+  min-width: 0;
+}
+.control-panel .movement-actions .action-key,
+.control-panel .movement-actions > .secondary-button {
+  min-width: 0;
+  min-height: 24px !important;
+  padding: 0 5px !important;
+  font-size: 8px !important;
+  line-height: 1.1;
+  gap: 2px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.control-panel .movement-actions .action-key kbd {
+  margin-left: 2px;
+  padding: 1px 3px;
+  font-size: 7px;
+}
+.control-panel .movement-actions .action-key small { font-size: 7px; }
+.control-panel .goto-form {
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  margin-top: 5px !important;
+}
+.control-panel .goto-form .field { min-width: 0; gap: 2px; }
+.control-panel .goto-form .field span { font-size: 7px !important; }
+.control-panel .goto-form .field input {
+  width: 100%;
+  min-width: 0;
+  height: 27px !important;
+  padding: 0 4px !important;
+  font-size: 8px !important;
+}
+.control-panel .goto-form .primary-button {
+  grid-column: 1 / -1;
+  min-height: 23px !important;
+  padding: 0 5px !important;
+  font-size: 8px !important;
+}
+.control-panel .goto-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  flex: 0 0 auto;
+  margin-top: 4px !important;
+  font-size: 7px !important;
+  line-height: 1.2 !important;
+}
+.control-panel .movement-status {
+  flex: 0 0 auto;
+  min-height: 20px !important;
+  margin-top: 4px !important;
+  padding: 3px 5px !important;
+  font-size: 8px !important;
+  line-height: 1.15;
+}
+.control-panel .control-panel-body > .diagnostic-card {
+  display: grid;
+  flex: 0 0 68px !important;
+  min-width: 0;
+  min-height: 68px !important;
+  grid-template-columns: minmax(68px, .22fr) minmax(0, 1fr) !important;
+  align-items: stretch;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 4px 5px !important;
+  overflow: hidden !important;
+}
+.control-panel .diagnostic-card > .subheading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 7px !important;
+  line-height: 1.15;
+}
+.control-panel .diagnostic-card > .subheading span { font-size: 7px !important; }
+.control-panel .diagnostic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 3px !important;
+  min-width: 0;
+  margin: 0 !important;
+}
+.control-panel .diagnostic-grid > div {
+  min-width: 0;
+  justify-content: center;
+  gap: 1px !important;
+  padding: 2px 3px !important;
+}
+.control-panel .diagnostic-grid span,
+.control-panel .diagnostic-grid strong {
+  font-size: 7px !important;
+  line-height: 1.1 !important;
+}
+.control-panel .diagnostic-hint { display: none !important; }
+
+@container bot-operations (max-width: 440px) {
+  .control-panel .control-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1.15fr) minmax(0, .9fr) !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+  }
+  .control-panel .movement-card,
+  .control-panel .goto-card { min-height: 0 !important; }
+  .control-panel .dpad {
+    grid-template-columns: repeat(3, 29px) !important;
+    grid-template-rows: repeat(3, 23px) !important;
+    gap: 3px !important;
+    margin: 3px auto !important;
+  }
+  .control-panel .control-panel-body > .diagnostic-card {
+    flex-basis: 64px !important;
+    min-height: 64px !important;
+    grid-template-columns: minmax(62px, .22fr) minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-height: 760px) {
+  .control-panel { padding: 5px !important; }
+  .control-panel .control-panel-body { gap: 3px !important; }
+  .control-panel .control-top-layout { gap: 3px !important; }
+  .control-panel .dpad {
+    grid-template-columns: repeat(3, 27px) !important;
+    grid-template-rows: repeat(3, 19px) !important;
+    margin: 2px auto !important;
+  }
+  .control-panel .movement-actions { gap: 2px !important; }
+  .control-panel .movement-actions .action-key,
+  .control-panel .movement-actions > .secondary-button {
+    min-height: 21px !important;
+    padding: 0 4px !important;
+  }
+  .control-panel .goto-form { margin-top: 3px !important; gap: 3px !important; }
+  .control-panel .goto-form .field input { height: 23px !important; }
+  .control-panel .goto-form .primary-button { min-height: 20px !important; }
+  .control-panel .control-panel-body > .diagnostic-card {
+    flex-basis: 58px !important;
+    min-height: 58px !important;
+    padding: 3px 4px !important;
+  }
+  .control-panel .diagnostic-grid { gap: 2px !important; }
+  .control-panel .diagnostic-grid > div { padding: 2px !important; }
+}
+
+@media (max-width: 720px) {
+  #dashboardGrid[data-active-view="operations"] {
+    grid-template-rows: minmax(0, 1fr) !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #dashboardGrid[data-active-view="operations"] > [data-panel-id="control"],
+  #dashboardGrid[data-active-view="operations"] > [data-panel-id="interaction"] {
+    grid-column: span 6 !important;
+    grid-row: 1 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+}

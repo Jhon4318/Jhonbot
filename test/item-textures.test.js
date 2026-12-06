@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { getTexturePaths, getTextureUrls } = require('../src/item-textures')
+const { getTexturePaths, getTextureUrls } = require('../src/renderer/js/item-textures')
 
 test('common items resolve to real Mojang Bedrock item texture paths', () => {
   assert.ok(getTexturePaths({ name: 'minecraft:apple' }).includes('textures/items/apple'))

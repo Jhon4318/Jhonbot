@@ -21,7 +21,11 @@ if ($version -notmatch '^\d+\.\d+\.\d+') {
   throw "Invalid application version: $version"
 }
 
-$minimumSupportedVersion = '0.3.9'
+$updateConfig = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manual-update.config.json') -Raw | ConvertFrom-Json
+$minimumSupportedVersion = [string]$updateConfig.minimumSupportedVersion
+if ($minimumSupportedVersion -notmatch '^\d+\.\d+\.\d+$') {
+  throw "Invalid minimumSupportedVersion in manual-update.config.json: $minimumSupportedVersion"
+}
 $stageParent = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [System.IO.Path]::GetTempPath() }
 $stage = Join-Path $stageParent "JBU-$version"
 if (Test-Path $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }

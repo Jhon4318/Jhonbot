@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { normalizeChatMessage, createInventorySnapshot, extractItemEnchantments, normalizeDropRequest } = require('../src/bot-actions')
+const { normalizeChatMessage, createInventorySnapshot, extractItemEnchantments, normalizeDropRequest } = require('../src/lib/bot-actions')
 
 test('normalizes world chat text and preserves slash commands', () => {
   assert.equal(normalizeChatMessage('  hello world  '), 'hello world')

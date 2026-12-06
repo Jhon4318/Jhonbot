@@ -3,7 +3,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { EventEmitter } = require('node:events')
-const { createInventoryDropPlan, tossStackConfirmed } = require('../src/inventory-drop')
+const { createInventoryDropPlan, tossStackConfirmed } = require('../src/lib/inventory-drop')
 
 function createAgent (status = 'ok', options = {}) {
   const agent = new EventEmitter()

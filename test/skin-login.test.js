@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { extractDisconnectReason, isSkinRejectionReason, validateSkinLoginData } = require('../src/skin-login')
+const { extractDisconnectReason, isSkinRejectionReason, validateSkinLoginData } = require('../src/lib/skin-login')
 
 function validSkin () {
   return {

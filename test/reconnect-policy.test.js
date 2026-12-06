@@ -7,7 +7,7 @@ const {
   getReconnectableGuestBots,
   captureModuleResumeState,
   hasModuleResumeState
-} = require('../src/reconnect-policy')
+} = require('../src/lib/reconnect-policy')
 
 test('previous friend world is auto-selected only for automatic reconnects', () => {
   assert.equal(shouldAutoSelectPreviousFriendWorld(true), true)

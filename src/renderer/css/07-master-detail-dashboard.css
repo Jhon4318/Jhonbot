@@ -1,0 +1,287 @@
+/* 0.8.2: E-style master/detail dashboard */
+.dashboard-overview{flex:0 0 42px;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px}.dashboard-overview-title{display:flex;align-items:center;gap:9px;min-width:0}.dashboard-overview-title .eyebrow{font-size:8px;letter-spacing:1.3px}.dashboard-overview-title h1{margin:0;font-size:18px;line-height:1}.dashboard-overview .summary-cards{gap:7px}.dashboard-overview .summary-card{width:82px;padding:4px 8px;border-radius:8px}.dashboard-overview .summary-card span{font-size:8px}.dashboard-overview .summary-card strong{margin-top:0;font-size:16px}
+main#dashboardGrid{flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:0;padding:7px 0 0;display:grid;grid-template-columns:minmax(210px,1.05fr) minmax(175px,.9fr) minmax(175px,.9fr) minmax(210px,1.05fr);grid-template-rows:minmax(0,2.1fr) minmax(132px,.9fr);gap:8px;overflow:hidden}
+#dashboardGrid>[data-panel-id]{min-width:0;min-height:0;margin:0;padding:10px;display:flex;flex-direction:column;overflow:hidden;border-radius:12px}#dashboardGrid>.management-panel{grid-column:1!important;grid-row:1!important;position:relative}#dashboardGrid>.control-panel{grid-column:2 / 4!important;grid-row:1!important}#dashboardGrid>.selected-bot-panel{grid-column:4!important;grid-row:1!important}#dashboardGrid>.chat-panel{grid-column:1 / 3!important;grid-row:2!important}#dashboardGrid>.log-panel{grid-column:3 / 5!important;grid-row:2!important}
+#dashboardGrid .panel-heading{flex:0 0 auto;align-items:center;gap:7px;min-width:0}#dashboardGrid .panel-heading .small{display:none}#dashboardGrid .step-chip{padding:3px 6px}#dashboardGrid .management-section-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;color:#dce5f4;font-weight:750}#dashboardGrid .management-section-heading .count-label{padding:3px 6px}#dashboardGrid .panel-pager{min-height:21px;flex:0 0 21px;gap:6px;font-size:8px}#dashboardGrid .panel-pager button{min-height:19px;padding:0 7px;font-size:8px}
+.management-panel{gap:7px}.management-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:0 0 auto}.management-toolbar button{min-width:0;min-height:30px;padding:0 5px;font-size:9px}.management-list-group{min-height:0;display:flex;flex-direction:column;gap:5px}.management-bot-group{flex:1.35 1 0}.management-server-group{flex:.95 1 0}.management-bot-group .empty-state{margin:6px 0}.management-bot-group .empty-icon{width:25px;height:25px;font-size:15px;margin-bottom:1px}.management-bot-group .empty-state strong{font-size:9px}.management-bot-group .empty-state span{font-size:8px}
+.management-panel .bot-list{display:flex;flex-direction:column;gap:5px;margin-top:0;overflow:hidden}.management-panel .bot-card{min-width:0;display:flex;flex-direction:column;border-radius:8px;background:rgba(13,19,30,.7);cursor:pointer;transition:border-color .12s,background .12s}.management-panel .bot-card:hover{border-color:#6677a1;background:#202b3e}.management-panel .bot-card.selected{border-color:#8179ee;background:#292b4a;box-shadow:inset 0 0 0 1px #8179ee35}.management-bot-mainline,.management-bot-bottomline{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}.management-panel .bot-main{gap:6px}.management-panel .bot-avatar{border-radius:7px}.management-panel .bot-player{margin-top:1px}.management-panel .bot-status-stack{flex-direction:row;flex-wrap:wrap;gap:3px}.management-panel .management-bot-target{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.management-panel .management-bot-actions{flex:0 0 auto}
+.management-panel .server-profile-list{flex:1 1 auto;min-height:0;margin-top:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}.management-panel .server-profile-row{gap:4px;border-radius:7px;overflow:hidden}.management-panel .server-profile-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.management-panel .server-profile-address{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.management-panel .server-profile-actions{flex:0 0 auto;gap:3px}.management-panel .server-profile-actions button{padding:0 5px}.management-panel .server-empty{padding:4px 2px;font-size:8px;line-height:1.35}
+.management-panel .management-drawer{position:absolute;z-index:20;top:72px;left:8px;right:8px;padding:9px;border:1px solid #556487;border-radius:10px;background:#202a3b;box-shadow:0 15px 45px #000b}.management-panel .management-drawer[hidden]{display:none!important}.management-drawer-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:10px}.management-drawer .icon-button{min-height:22px;padding:0 6px;font-size:8px}.management-drawer .panel-heading{display:none!important}.management-drawer .bot-form{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end}.management-drawer .field{gap:3px}.management-drawer .field input,.management-drawer .server-form select{height:29px;padding:0 6px;font-size:9px}.management-drawer .primary-button{padding:0 8px}.management-drawer .notice-line{margin-top:6px;font-size:7px;line-height:1.35}.management-drawer .server-form{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:0}.management-drawer .server-form .primary-button{grid-column:1 / -1}.management-drawer .server-presets{margin-top:7px;gap:4px}.management-drawer .server-presets .secondary-button{min-height:25px;padding:0 6px;font-size:8px}.management-drawer .server-presets .tiny{font-size:7px;line-height:1.2}
+.control-panel{gap:7px}.control-panel .selected-connection-card{flex:0 0 auto;border:1px solid #37455e;border-radius:9px;background:rgba(13,19,30,.72)}.connection-summary{display:flex;align-items:center;justify-content:space-between;gap:7px}.connection-identity{display:flex;align-items:center;gap:7px;min-width:0}.connection-identity strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.connection-identity>span{flex:0 0 auto;color:#9caac1;font-size:8px}.connection-status-label.connected{color:var(--green)}.connection-status-label.error{color:var(--red)}.connection-status-label.authenticating,.connection-status-label.connecting,.connection-status-label.joining,.connection-status-label.reconnecting{color:var(--yellow)}.connection-action-buttons{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px}.connection-target-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px;margin-top:7px}.connection-target-field{gap:3px}.connection-target-field select{width:100%;min-width:0;padding:0 6px;color:var(--text);background:#111722;border:1px solid #354057;border-radius:7px}.connection-target-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;min-width:0}.connection-target-tools input{width:120px;max-width:100%;min-width:70px;padding:0 6px;border:1px solid #354057;border-radius:7px;color:var(--text);background:#111722}.connection-help-note{color:#8493aa;max-width:150px}.control-panel .movement-card,.control-panel .goto-card{min-width:0;padding:8px;border-radius:8px}.control-panel .action-key kbd{font-size:6px}.control-panel .diagnostic-grid>div{padding:4px;gap:2px}.selected-bot-context{flex-direction:column}.selected-bot-context span{color:#91a0b8}.selected-inventory-block{flex:1.15 1 0;min-height:0;display:flex;flex-direction:column}.selected-inventory-block .inventory-card{min-height:0;padding:7px;display:flex;flex-direction:column;gap:5px;overflow:hidden}.selected-inventory-block .subheading{font-size:9px}.selected-inventory-block .inventory-status{margin:0}.selected-inventory-block .inventory-list{flex:1;min-height:42px;overflow:hidden;padding:3px}.selected-inventory-block .inventory-item-row{grid-template-columns:52px minmax(0,1fr) auto;gap:4px;padding:3px 2px}.selected-inventory-block .inventory-slot,.selected-inventory-block .inventory-item-name,.selected-inventory-block .inventory-item-count{font-size:7px}.selected-inventory-block .drop-item-form{flex:0 0 auto;grid-template-columns:minmax(0,1fr) 42px;gap:4px;margin-top:0}.selected-inventory-block .drop-item-form .field{gap:2px}.selected-inventory-block .drop-item-form input,.selected-inventory-block .drop-item-form select{height:26px;padding:0 4px;font-size:8px}.selected-inventory-block .drop-item-form .primary-button{grid-column:1 / -1;padding:0 5px}.selected-mod-block{min-height:0}.selected-mod-summary{min-height:0;flex-direction:column}.selected-mod-info span{overflow:hidden;text-overflow:ellipsis}.mod-state{padding:3px 5px;border-radius:10px;background:#303949;color:#aebbd0}.mod-state.assigned{color:#9ad8c3;background:#193c36}.mod-state.running{color:#fff;background:#4c438b}.selected-mod-actions{grid-template-columns:1fr 1fr}.selected-mod-actions button{min-width:0}
+.chat-panel .chat-card{display:flex;flex-direction:column;border:0;background:transparent}.chat-panel .chat-card>.subheading{display:none}.chat-panel .chat-messages{margin:0;gap:4px;overflow:hidden}.chat-panel .chat-message{max-width:100%;padding:3px 5px}.chat-panel .chat-message-meta{margin-bottom:1px}.chat-panel .chat-message-text{line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.chat-panel .chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0}.chat-panel .chat-card>.goto-note{display:none}
+.log-panel .log-list{flex-direction:column;overflow:hidden}
+.panel-dialog{position:fixed;width:min(760px,calc(100vw - 36px));max-width:760px;max-height:calc(100vh - 40px);padding:16px;border:1px solid #46536e;border-radius:14px;color:var(--text);background:#171f2d;box-shadow:0 25px 90px #000b;overflow:auto}.panel-dialog::backdrop{background:#080b12d6;backdrop-filter:blur(4px)}.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.dialog-header h2{font-size:16px;margin-top:3px}.dialog-header .dialog-kicker{font-size:8px}.panel-dialog .panel{margin:0;padding:8px;border:0;background:transparent;box-shadow:none}.panel-dialog .panel-heading .small{display:block!important}.panel-dialog .module-grid,.panel-dialog .mod-catalog-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-height:760px){.topbar{height:50px;min-height:50px;flex-basis:50px}.dashboard-overview{flex-basis:34px;min-height:34px}.dashboard-overview-title h1{font-size:16px}main#dashboardGrid{grid-template-rows:minmax(0,2fr) minmax(118px,.8fr);gap:6px}#dashboardGrid>[data-panel-id]{padding:7px}.management-panel .bot-card{min-height:46px;padding:4px 5px}.management-panel .server-profile-row{min-height:24px}.selected-mod-row{padding:3px 5px}}
+@media(max-width:1000px){.app-shell{padding-left:9px;padding-right:9px}main#dashboardGrid{grid-template-columns:minmax(195px,1fr) minmax(165px,.9fr) minmax(165px,.9fr) minmax(195px,1fr);gap:6px}.connection-identity strong{font-size:9px}.connection-action-buttons button{min-height:24px;padding:0 5px;font-size:7px}.control-panel .control-layout{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
+@media(max-width:920px){.brand-subtitle{display:none}.version-chip{padding:4px 6px;letter-spacing:0}.management-panel .bot-player{display:none}.management-panel .bot-card{min-height:42px}.management-panel .management-bot-bottomline{gap:3px}.management-panel .management-bot-actions button{padding:0 4px}.control-panel .dpad{grid-template-columns:repeat(3,27px);grid-template-rows:repeat(3,24px)}}
+@media(max-width:900px){main#dashboardGrid{grid-template-columns:minmax(185px,1fr) minmax(155px,.9fr) minmax(155px,.9fr) minmax(185px,1fr)}.dashboard-overview-title h1{font-size:15px}.dashboard-overview .summary-card{width:70px}}
+
+
+/* 0.8.2 readability pass: preserve the dense dashboard without tiny labels */
+#dashboardGrid .panel-heading h2 { font-size: 13px; }
+#dashboardGrid .step-chip { font-size: 8px; }
+#dashboardGrid .management-section-heading { font-size: 11px; }
+#dashboardGrid .management-section-heading .count-label { font-size: 8px; }
+.management-panel .bot-avatar { width: 28px; height: 28px; flex-basis: 28px; font-size: 11px; }
+.management-panel .bot-name { font-size: 10px; }
+.management-panel .bot-player { font-size: 8px; }
+.management-panel .status { padding: 4px 6px; font-size: 8px; }
+.management-panel .status::before { width: 5px; height: 5px; }
+.management-panel .management-bot-target { font-size: 9px; }
+.management-panel .management-bot-actions button { min-height: 24px; padding: 0 6px; font-size: 8px; }
+.management-panel .server-profile-row { min-height: 30px; padding: 5px 6px; }
+.management-panel .server-profile-name { font-size: 9px; }
+.management-panel .server-profile-address { font-size: 8px; }
+.management-panel .server-profile-actions button { min-height: 23px; font-size: 8px; }
+.management-drawer .field span { font-size: 9px; }
+.management-drawer .field input,
+.management-drawer .server-form select { height: 31px; font-size: 9px; }
+.management-drawer .primary-button { min-height: 30px; font-size: 9px; }
+.connection-bot-detail {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 27px;
+  display: flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid #2b374b;
+  border-radius: 7px;
+  background: #111722;
+  color: #b0bdd1;
+  font: 9px/1.35 Consolas, "Yu Gothic UI", monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.connection-identity strong { font-size: 12px; }
+.connection-identity > span { font-size: 9px; }
+.connection-action-buttons button { min-height: 29px; padding: 0 9px; font-size: 9px; }
+.connection-target-field span { font-size: 9px; }
+.connection-target-field select { height: 31px; font-size: 10px; }
+.connection-target-tools button { min-height: 28px; padding: 0 8px; font-size: 9px; }
+.connection-target-tools input { height: 29px; font-size: 9px; }
+.connection-help-note { font-size: 9px; }
+.control-panel .subheading { font-size: 10px; }
+.control-panel .subheading span { font-size: 8px; }
+.control-panel .diagnostic-hint { font-size: 8px; }
+.selected-bot-context strong { font-size: 11px; }
+.selected-bot-context span { font-size: 9px; }
+.selected-inventory-block .inventory-status { font-size: 8px; }
+.selected-inventory-block .inventory-item-slot,
+.selected-inventory-block .inventory-slot,
+.selected-inventory-block .inventory-item-name,
+.selected-inventory-block .inventory-item-count { font-size: 8px; }
+.selected-inventory-block .drop-item-form .field span { font-size: 8px; }
+.selected-inventory-block .drop-item-form input,
+.selected-inventory-block .drop-item-form select { height: 28px; font-size: 9px; }
+.selected-inventory-block .drop-item-form .primary-button { min-height: 27px; font-size: 9px; }
+.chat-panel .chat-message-meta { font-size: 8px; }
+.chat-panel .chat-message-text { font-size: 9px; }
+.log-panel .log-time { flex-basis: 46px; }
+
+/* 0.8.3 screenshot fixes: remove stale empty states and keep compact panels usable */
+.empty-state[hidden] {
+  display: none !important;
+}
+
+.management-panel {
+  container-name: bot-management;
+  container-type: inline-size;
+}
+
+.management-panel .bot-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.management-bot-mainline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.management-panel .bot-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.management-panel .bot-main > div:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.management-panel .bot-status-stack {
+  min-width: 0;
+  max-width: 54%;
+  flex: 0 1 auto;
+  justify-content: flex-end;
+}
+
+.management-bot-bottomline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.management-panel .management-bot-target {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.management-panel .management-bot-actions {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.management-panel .management-bot-actions button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Narrow management columns stack their secondary information instead of overlapping. */
+@container bot-management (max-width: 235px) {
+  .management-bot-mainline,
+  .management-bot-bottomline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .management-panel .bot-status-stack {
+    max-width: none;
+    justify-content: flex-start;
+  }
+
+  .management-panel .management-bot-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Bot controls remain a fixed, non-scrolling panel. Its child layout is fitted below. */
+.control-panel {
+  overflow: hidden;
+}
+
+
+/* 0.8.8: expose the selected Bot / guest switcher in the operation panel */
+.control-panel .control-select-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, auto);
+  align-items: end;
+  gap: 7px;
+  margin: 5px 0 7px;
+  padding: 7px 8px;
+  border: 1px solid #303b50;
+  border-radius: 8px;
+  background: rgba(13, 19, 30, .55);
+}
+.control-panel .control-select-field { min-width: 0; gap: 3px; }
+.control-panel .control-select-field span { font-size: 8px; }
+.control-panel .control-select-field select {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid #354057;
+  border-radius: 7px;
+  background: #111722;
+  color: var(--text);
+  font-size: 9px;
+}
+.control-panel .control-select-row .auto-reconnect-status {
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  font-size: 8px;
+  line-height: 1.25;
+}
+.control-panel .control-select-row[hidden] { display: none !important; }
+
+/* Keep the registered Bot list to one compact line per Bot. */
+.management-panel .bot-card {
+  min-height: 34px;
+  padding: 3px 5px;
+  gap: 0;
+}
+.management-panel .compact-bot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.management-panel .compact-bot-row .bot-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 5px;
+}
+.management-panel .compact-bot-row .bot-avatar {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  font-size: 9px;
+  border-radius: 6px;
+}
+.management-panel .compact-bot-row .bot-name {
+  min-width: 0;
+  font-size: 9px;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.management-panel .compact-bot-row .bot-player {
+  display: block;
+  min-width: 0;
+  margin-top: 1px;
+  font-size: 7px;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.management-panel .compact-bot-row .bot-status-stack {
+  flex: 0 0 auto;
+  max-width: 44%;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.management-panel .compact-bot-row .status {
+  padding: 2px 4px;
+  font-size: 7px;
+  white-space: nowrap;
+}
+.management-panel .compact-bot-row .status::before { width: 3px; height: 3px; }
+.management-panel .compact-bot-row .management-bot-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 2px;
+}
+.management-panel .compact-bot-row .management-bot-actions button {
+  min-height: 20px;
+  padding: 0 4px;
+  font-size: 7px;
+}
+@media (max-width: 920px) {
+  .control-panel .control-select-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .control-panel .control-select-row .auto-reconnect-status { min-height: 22px; }
+  .management-panel .compact-bot-row .bot-status-stack { max-width: 48%; }
+  .management-panel .compact-bot-row .status { padding: 2px 3px; font-size: 6px; }
+}

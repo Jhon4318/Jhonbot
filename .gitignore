@@ -3,3 +3,7 @@ dist/
 out/
 .DS_Store
 *.log
+**/.jest-cache/
+.vscode/
+.idea/
+package-lock.json

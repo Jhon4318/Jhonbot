@@ -4,6 +4,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const vm = require('node:vm')
+const { readMainSource } = require('./helpers/main-source')
 const {
   CLIENT_SERVICES_SIGNAL_ORIGINAL,
   CLIENT_SERVICES_SIGNAL_MARKER,
@@ -114,14 +115,14 @@ test('forwards response and inactivity deadlines to NetherNet in both HTTP and s
 })
 
 test('keeps verbose NetherNet diagnostics out of the normal bot log', () => {
-  const mainSource = fs.readFileSync(require.resolve('../src/main.js'), 'utf8')
+  const mainSource = readMainSource()
   assert.doesNotMatch(mainSource, /\[NetherNet diagnostic\]/)
   assert.match(mainSource, /サーバーへのログインが完了しました。/)
   assert.match(mainSource, /ワールドにスポーンしました。/)
 })
 
 test('keeps the longer timeouts scoped to friend-world mode', () => {
-  const mainSource = fs.readFileSync(require.resolve('../src/main.js'), 'utf8')
+  const mainSource = readMainSource()
   const friendStart = mainSource.indexOf("} else if (bot.targetType === 'friend-world') {")
   const friendEnd = mainSource.indexOf("} else if (bot.targetType === 'lan-world') {", friendStart)
   assert.ok(friendStart >= 0 && friendEnd > friendStart)

@@ -1,0 +1,593 @@
+/* 0.8.13: inline Bot Mod selection and operation panel */
+.selected-bot-context-identity { display: flex; flex-direction: column; }
+.selected-bot-context-identity strong { color: var(--text); }
+.selected-bot-context-identity span { color: var(--muted); }
+.selected-mod-info { display: flex; flex-direction: column; }
+.selected-mod-operation-panel .module-card,
+.selected-mod-operation-panel .inventory-card { min-width: 0; }
+.selected-mod-operation-panel [hidden] { display: none !important; }
+.selected-mod-operation-panel .module-save-row { justify-content: flex-end; }
+.mod-uninstall-button { align-self: flex-start; min-height: 24px; font-size: 8px; }
+.mod-catalog-card { min-width: 0; }
+.mod-catalog-card > .primary-button,
+.mod-catalog-card > .secondary-button { min-width: 120px; }
+@media (max-width: 600px) {
+  .selected-mod-row { padding: 7px 8px; }
+  .selected-mod-operation-panel { padding: 7px; }
+}
+
+
+/* 0.8.14: readable and scroll-safe selected Bot Mod workspace */
+#dashboardGrid .selected-bot-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #465675 transparent;
+}
+.selected-bot-panel .panel-heading h2 { font-size: 14px; }
+.selected-bot-panel .step-chip { font-size: 9px; padding: 5px 8px; }
+
+.selected-bot-context {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(75px, .7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 9px 12px;
+  padding: 11px;
+  border: 1px solid #39465e;
+  border-radius: 10px;
+  background: rgba(13,19,30,.58);
+}
+.selected-bot-context-identity { min-width: 0; gap: 4px; }
+.selected-bot-context-identity strong { font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.selected-bot-context-identity span { font-size: 10px; }
+.bot-mode-field { min-width: 0; gap: 5px; }
+.bot-mode-field span { font-size: 10px; }
+.bot-mode-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.bot-mode-description {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #aab7cc;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.selected-mod-block > .management-section-heading .count-label,
+.selected-mod-block > .management-section-heading .muted { font-size: 10px !important; }
+.selected-mod-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  min-width: 0;
+  overflow: visible;
+}
+.selected-mod-row {
+  width: 100%;
+  min-width: 0;
+  min-height: 62px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #3a4760;
+  border-radius: 9px;
+  background: rgba(13,19,30,.72);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.selected-mod-row:hover { border-color: #7788aa; background: rgba(40,53,77,.72); }
+.selected-mod-row.selected {
+  border-color: #8c83ff;
+  background: rgba(93,87,185,.2);
+  box-shadow: inset 0 0 0 1px rgba(140,131,255,.22);
+}
+.selected-mod-info { min-width: 0; flex: 1 1 auto; gap: 5px; }
+.selected-mod-info strong { font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+.selected-mod-info span {
+  color: #a6b3c9;
+  font-size: 9px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mod-state { flex: 0 0 auto; max-width: 88px; white-space: normal; text-align: center; font-size: 9px; line-height: 1.2; }
+.selected-mod-operation-panel .inventory-card,
+.selected-mod-operation-panel .module-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #3a4760;
+  border-radius: 11px;
+  background: rgba(16,22,33,.82);
+  overflow: visible;
+}
+.selected-mod-operation-panel .inventory-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+}
+.selected-mod-operation-panel .subheading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+}
+.selected-mod-operation-panel .subheading button { min-height: 34px; padding: 0 12px; font-size: 10px; }
+.selected-mod-operation-panel .inventory-status {
+  margin: 0;
+  color: #a5b2c8;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.selected-mod-operation-panel .inventory-list {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #465675 #101620;
+}
+.selected-mod-operation-panel .inventory-item-row {
+  grid-template-columns: 62px minmax(0,1fr) auto;
+}
+.selected-mod-operation-panel .inventory-slot,
+.selected-mod-operation-panel .inventory-item-name,
+.selected-mod-operation-panel .inventory-item-count { font-size: 10px; }
+.selected-mod-operation-panel .inventory-item-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.selected-mod-operation-panel .inventory-empty {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.inventory-action-note {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(219,177,92,.35);
+  border-radius: 8px;
+  background: rgba(105,78,28,.16);
+  color: #e6c98e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.inventory-action-note[hidden] { display: none !important; }
+.selected-mod-operation-panel .drop-item-form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(82px,.34fr);
+  align-items: end;
+  margin: 0;
+}
+.selected-mod-operation-panel .drop-item-form .field { min-width: 0; }
+.selected-mod-operation-panel .drop-item-form input,
+.selected-mod-operation-panel .drop-item-form select {
+  width: 100%;
+  min-width: 0;
+}
+.selected-mod-operation-panel .drop-item-form .primary-button {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 40px;
+  font-size: 11px;
+}
+.selected-mod-operation-panel .module-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+}
+.selected-mod-operation-panel .module-card { gap: 11px; }
+.selected-mod-operation-panel .module-card-heading h3 { font-size: 13px; }
+.selected-mod-operation-panel .module-card .muted { font-size: 10px; line-height: 1.55; }
+.selected-mod-operation-panel .module-card .field { gap: 5px; }
+.selected-mod-operation-panel .module-card .field span { font-size: 10px; }
+.selected-mod-operation-panel .module-card .field input,
+.selected-mod-operation-panel .module-card .field select {
+  width: 100%;
+  min-width: 0;
+  height: 37px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+.selected-mod-operation-panel .module-actions { gap: 7px; }
+.selected-mod-operation-panel .module-actions button { min-height: 36px; padding: 0 11px; font-size: 10px; }
+.selected-mod-operation-panel .module-status { min-height: 30px; padding: 7px 9px; font-size: 10px; }
+.selected-mod-operation-panel .module-save-row { margin-top: 0; }
+.selected-mod-operation-panel .module-footnote { display: block; margin: 0; font-size: 9px; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .selected-bot-context { grid-template-columns: minmax(0,1fr); }
+  .selected-mod-summary { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-height: 700px) {
+  .selected-mod-operation-panel .inventory-list { height: 120px; min-height: 100px; }
+}
+
+
+/* 0.8.15: consistent Bot movement settings and operation-first Mod workspace */
+.control-panel .bot-mode-card {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(155px, 1.15fr);
+  align-items: center;
+  gap: 9px 12px;
+  padding: 10px 11px;
+  border: 1px solid #37455e;
+  border-radius: 9px;
+  background: rgba(13,19,30,.72);
+}
+.bot-mode-card-header {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bot-mode-card-header strong {
+  color: #e2e9f7;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.bot-mode-card-header span {
+  color: #91a0b8;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.bot-mode-card-header .mode-card-kicker {
+  display: none;
+}
+.control-panel .bot-mode-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.control-panel .bot-mode-field > span {
+  color: #a8b4c9;
+  font-size: 9px;
+  font-weight: 650;
+}
+.control-panel .bot-mode-field select {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid #354057;
+  border-radius: 7px;
+  background: #111722;
+  color: var(--text);
+  font-size: 10px;
+}
+.control-panel .bot-mode-description {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #aab7cc;
+  font-size: 9px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.selected-bot-panel {
+  gap: 10px;
+}
+.selected-bot-panel > .panel-heading {
+  position: sticky;
+  top: -1px;
+  z-index: 4;
+  padding: 2px 0 7px;
+  background: linear-gradient(145deg, rgba(31,39,54,.98), rgba(22,27,39,.99));
+}
+.selected-mod-bot-meta {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid #35415a;
+  border-radius: 8px;
+  background: rgba(13,19,30,.5);
+}
+.selected-mod-bot-identity {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.selected-mod-bot-identity > span {
+  color: #91a0b8;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.selected-mod-bot-identity > strong {
+  color: #e2e9f7;
+  font-size: 11px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.selected-mod-bot-state {
+  flex: 0 0 auto;
+  color: #aab7cc;
+  font-size: 9px;
+  text-align: right;
+}
+.selected-mod-operation-panel {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.selected-mod-operation-panel[hidden] { display: none !important; }
+.selected-mod-operation-panel > .module-selected { display: none !important; }
+
+.selected-mod-block {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(159,175,205,.2);
+}
+.selected-mod-block > .management-section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #dce5f4;
+}
+.selected-mod-block > .management-section-heading .muted {
+  color: #9ba9bf;
+  font-size: 9px !important;
+}
+.selected-mod-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  overflow: visible;
+}
+.selected-mod-switcher .selected-mod-row {
+  border: 1px solid #39465e;
+  background: rgba(13,19,30,.68);
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.selected-mod-switcher .selected-mod-row:hover {
+  border-color: #7184a8;
+  background: rgba(42,55,79,.7);
+}
+.selected-mod-switcher .selected-mod-row.selected {
+  border-color: #8c83ff;
+  background: rgba(93,87,185,.2);
+  box-shadow: inset 0 0 0 1px rgba(140,131,255,.2);
+}
+.selected-mod-switcher .selected-mod-info {
+  gap: 2px;
+}
+.selected-mod-switcher .selected-mod-info strong {
+  color: #e6edf9;
+  overflow-wrap: anywhere;
+}
+.selected-mod-switcher .selected-mod-info span {
+  color: #9daac0;
+  font-size: 8px;
+  line-height: 1.2;
+  white-space: normal;
+}
+.selected-mod-switcher .mod-state {
+  flex: 0 0 auto;
+  max-width: 72px;
+  padding: 3px 5px;
+  font-size: 8px;
+}
+
+@media (max-width: 600px) {
+  .control-panel .bot-mode-card {
+    grid-template-columns: minmax(0,1fr);
+    gap: 7px;
+  }
+  .selected-mod-bot-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .selected-mod-bot-state { text-align: left; }
+  .selected-mod-switcher .selected-mod-row {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+
+/* 0.8.16: Bot mode beside its selector; compact Mod switch buttons */
+.control-panel .control-select-mode-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  margin-top: 8px;
+}
+.control-panel .control-select-mode-row > .field {
+  min-width: 0;
+}
+.control-panel .control-select-mode-row > .field > span {
+  min-height: 1.2em;
+  color: #a8b4c9;
+  line-height: 1.2;
+}
+.control-panel .control-select-mode-row .control-select-field select,
+.control-panel .control-select-mode-row .bot-mode-field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #354057;
+  border-radius: 7px;
+  background: #111722;
+  color: var(--text);
+}
+.control-panel .control-select-mode-row .bot-mode-description {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #aab7cc;
+  overflow-wrap: anywhere;
+}
+.selected-mod-block {
+  margin-top: 0;
+}
+.selected-mod-block > .management-section-heading {
+  min-height: 18px;
+  align-items: center;
+  font-size: 10px !important;
+}
+.selected-mod-summary.selected-mod-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: visible;
+}
+.selected-mod-switcher .selected-mod-row {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 27px;
+  padding: 4px 8px;
+  gap: 4px;
+  border-radius: 7px;
+}
+.selected-mod-switcher .selected-mod-info {
+  display: block;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.selected-mod-switcher .selected-mod-info strong {
+  display: block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+  line-height: 1.15;
+}
+.selected-mod-switcher .selected-mod-info span,
+.selected-mod-switcher .mod-state {
+  display: none !important;
+}
+.selected-mod-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.selected-mod-actions button {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 8px;
+}
+@media (max-width: 920px) {
+  .control-panel .control-select-mode-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+  }
+}
+@media (max-width: 440px) {
+  .control-panel .control-select-mode-row { gap: 4px; }
+  .control-panel .control-select-mode-row > .field > span { font-size: 7px; }
+  .control-panel .control-select-mode-row .control-select-field select,
+  .control-panel .control-select-mode-row .bot-mode-field select {
+    padding: 0 5px;
+    font-size: 8px;
+  }
+  .selected-mod-switcher .selected-mod-row { min-height: 26px; padding: 4px 7px; }
+  .selected-mod-switcher .selected-mod-info strong { max-width: 128px; font-size: 8px; }
+}
+
+
+/* 0.8.17: Mod selector grid and clear inventory drop actions */
+#dashboardGrid .selected-mod-summary.selected-mod-switcher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+#dashboardGrid .selected-mod-switcher .selected-mod-row {
+  display: flex;
+  flex: initial;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 4px;
+  border-radius: 7px;
+}
+#dashboardGrid .selected-mod-switcher .selected-mod-info {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+#dashboardGrid .selected-mod-switcher .selected-mod-info strong {
+  display: block;
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+  line-height: 1.25;
+}
+#dashboardGrid .selected-mod-switcher .selected-mod-info span,
+#dashboardGrid .selected-mod-switcher .mod-state {
+  display: none !important;
+}
+.drop-item-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+.selected-mod-operation-panel .drop-item-actions button {
+  width: 100%;
+  min-width: 0;
+  padding: 0 7px;
+  white-space: normal;
+}
+.selected-mod-operation-panel .drop-item-actions .danger-button {
+  border-color: rgba(220, 105, 116, .55);
+  color: #ffc0c4;
+  background: rgba(110, 43, 55, .35);
+}
+.selected-mod-operation-panel .drop-item-actions .danger-button:hover:not(:disabled) {
+  border-color: #ef8992;
+  background: rgba(140, 49, 64, .48);
+}
+.selected-mod-operation-panel .drop-item-actions button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+@media (max-width: 400px) {
+  .drop-item-actions { grid-template-columns: minmax(0, 1fr); }
+}

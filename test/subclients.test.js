@@ -6,7 +6,7 @@ const {
   decodeSubClientHeader,
   rewriteSubClientHeader,
   writeVarUint32
-} = require('../src/subclients')
+} = require('../src/lib/subclients')
 
 test('SubClient header round-trips all guest IDs', () => {
   const body = Buffer.from([0xaa, 0xbb, 0xcc])
@@ -36,7 +36,7 @@ test('invalid subclient headers are rejected', () => {
 
 
 const { EventEmitter } = require('node:events')
-const { installSubClientSupport, createSubClientLoginDispatcher } = require('../src/subclients')
+const { installSubClientSupport, createSubClientLoginDispatcher } = require('../src/lib/subclients')
 
 function makeParentClient (initialized = false) {
   const parent = new EventEmitter()

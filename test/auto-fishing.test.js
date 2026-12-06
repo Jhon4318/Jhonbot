@@ -10,7 +10,7 @@ const {
   findFishingRod,
   getFishingRodEnchantments,
   getFishingRodEnchantmentScore
-} = require('../src/auto-fishing')
+} = require('../src/lib/auto-fishing')
 
 test('uses Bedrock 1.26.60 fishing hook actor event ID', () => {
   assert.equal(FISHHOOK_HOOKTIME_EVENT_ID, 13)

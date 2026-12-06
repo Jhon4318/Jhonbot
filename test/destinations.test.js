@@ -13,7 +13,7 @@ const {
   addTrustedServerKey,
   recordSuccessfulServerConnection,
   resetTrustedServerKey
-} = require('../src/destinations')
+} = require('../src/lib/destinations')
 
 test('validates and normalizes server profiles', () => {
   const profile = normalizeServerProfile({ label: ' Hive ', host: 'as.nethernet.playhive.com', port: '19132', mode: 'http' })

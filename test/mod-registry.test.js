@@ -1,7 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { MOD_CATALOG, normalizeInstalledMods, addInstalledMod, removeInstalledMod } = require('../src/mod-registry')
+const { MOD_CATALOG, normalizeInstalledMods, addInstalledMod, removeInstalledMod } = require('../src/lib/mod-registry')
 
 test('catalog exposes the initial built-in Mod set', () => {
   assert.deepEqual(MOD_CATALOG.map(mod => mod.id), ['inventory', 'itemUse', 'containerSupply', 'autoFishing', 'lookDirection', 'skin'])

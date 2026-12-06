@@ -4,12 +4,14 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
+const { readMainSource } = require('./helpers/main-source')
+const { readRendererSource } = require('./helpers/renderer-source')
 
 const root = path.join(__dirname, '..')
-const main = fs.readFileSync(path.join(root, 'src/main.js'), 'utf8')
-const renderer = fs.readFileSync(path.join(root, 'src/renderer.js'), 'utf8')
-const preload = fs.readFileSync(path.join(root, 'src/preload.js'), 'utf8')
-const html = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8')
+const main = readMainSource()
+const renderer = readRendererSource()
+const preload = fs.readFileSync(path.join(root, 'src/renderer/preload.js'), 'utf8')
+const html = fs.readFileSync(path.join(root, 'src/renderer/index.html'), 'utf8')
 
 test('shows the installed application version separately from the Minecraft version', () => {
   assert.match(html, /version-chip app-version-chip">APP <span id="appVersionText">/)
@@ -45,7 +47,7 @@ test('the UI labels the two operations separately and prevents joining before au
 
 test('the account-only action never creates a Mineflayer network client', () => {
   const start = main.indexOf('async function authenticateBot (botId)')
-  const end = main.indexOf('function connectBot (botId, options = {})', start)
+  const end = main.indexOf('\n}\n', start)
   assert.ok(start >= 0 && end > start)
   const authOnlyBody = main.slice(start, end)
   assert.match(authOnlyBody, /authflow\.getXboxToken\(\)/)
@@ -74,7 +76,7 @@ test('supports saved server profiles, friend worlds, and LAN worlds per Bot', ()
 
 test('HTTP server identity is verified and first-use keys require explicit approval', () => {
   assert.match(main, /nethernet\.onServerKey = \(fingerprint, origin\) => requestServerKeyApproval\(bot, fingerprint, origin, attemptId\)/)
-  assert.match(main, /addTrustedServerKey\(settings\.trustedServerKeys, pending\.origin, pending\.fingerprint\)/)
+  assert.match(main, /addTrustedServerKey\(state\.settings\.trustedServerKeys, pending\.origin, pending\.fingerprint\)/)
   assert.match(preload, /resolveServerKey:.*security:resolve-server-key/)
   assert.match(html, /この鍵を信頼する/)
 })
@@ -108,7 +110,8 @@ test('cancelling a pending destination, world choice, or server-key prompt inval
 })
 
 test('guest Bots can be connected from the selected-Bot operations panel', () => {
-  assert.match(main, /if \(bot\.parentBotId\) \{[\s\S]*?return joinGuestBot\(parent, bot, \{ reconnect: options\.reconnect === true \}\)/)
+  assert.match(main, /if \(bot\.parentBotId\) return connectGuestBot\(bot, options\)/)
+  assert.match(main, /function connectGuestBot \(bot, options\) \{[\s\S]*?return joinGuestBot\(parent, bot, \{ reconnect: options\.reconnect === true \}\)/)
   assert.match(main, /先に親Botをワールドへ参加させてください/)
   assert.match(main, /connectionActive: !!\(bot\.agent \|\| bot\.client \|\| bot\.connectionStarting\)/)
   assert.match(renderer, /ゲスト接続/)
@@ -118,7 +121,7 @@ test('guest Bots can be connected from the selected-Bot operations panel', () =>
 })
 
 test('a manually disconnected guest is not silently rejoined with its parent', () => {
-  const policy = fs.readFileSync(path.join(__dirname, '..', 'src', 'reconnect-policy.js'), 'utf8')
+  const policy = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'reconnect-policy.js'), 'utf8')
   assert.match(main, /if \(options\.reconnect\) \{\s*reconnectGuestBots\(bot\)/)
   assert.match(policy, /guest\.autoReconnectEligible === true/)
   assert.match(main, /guest\.manualDisconnect \|\| guest\.autoReconnectEligible !== true/)

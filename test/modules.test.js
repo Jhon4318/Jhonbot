@@ -1,7 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { DEFAULT_MODULES, normalizeBotModules, moduleConfigComplete, isModuleAssigned } = require('../src/modules')
+const { DEFAULT_MODULES, normalizeBotModules, moduleConfigComplete, isModuleAssigned } = require('../src/lib/modules')
 
 test('provides independent modules unassigned by default', () => {
   const modules = normalizeBotModules()

@@ -1,7 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { RECONNECT_POLICY, reconnectDelay, isRetryableDisconnect } = require('../src/connection-manager')
+const { RECONNECT_POLICY, reconnectDelay, isRetryableDisconnect } = require('../src/lib/connection-manager')
 
 test('uses capped exponential backoff with bounded jitter', () => {
   const low = reconnectDelay(1, () => 0)

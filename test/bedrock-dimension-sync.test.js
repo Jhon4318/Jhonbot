@@ -3,7 +3,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { EventEmitter } = require('node:events')
-const { installBedrockDimensionSync, SPAWN_SEARCH_Y } = require('../src/bedrock-dimension-sync')
+const { installBedrockDimensionSync, SPAWN_SEARCH_Y } = require('../src/lib/bedrock-dimension-sync')
 
 function createBot () {
   const client = new EventEmitter()

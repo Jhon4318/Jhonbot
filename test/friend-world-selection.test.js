@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { buildFriendWorldIdentity, findMatchingFriendWorldSession } = require('../src/friend-world-selection')
+const { buildFriendWorldIdentity, findMatchingFriendWorldSession } = require('../src/lib/friend-world-selection')
 
 test('friend world identity stores stable owner and world metadata', () => {
   const session = { customProperties: { worldName: 'Build World', hostName: 'Friend', ownerXuid: '123' }, sessionRef: { templateName: 'Bedrock' } }

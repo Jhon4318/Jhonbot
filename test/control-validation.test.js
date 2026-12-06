@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { validateControl, normalizeCoordinates } = require('../src/control-validation')
+const { validateControl, normalizeCoordinates } = require('../src/lib/control-validation')
 
 test('allows only supported movement controls', () => {
   for (const key of ['forward', 'back', 'left', 'right', 'jump', 'sprint', 'sneak']) {

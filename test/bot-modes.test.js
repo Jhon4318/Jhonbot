@@ -7,7 +7,7 @@ const {
   normalizeBotMovementMode,
   suppressPlayerAuthInput,
   requiresPlayerInput
-} = require('../src/bot-modes')
+} = require('../src/lib/bot-modes')
 
 test('defaults unknown and missing modes to chunk-hold', () => {
   assert.equal(normalizeBotMovementMode(undefined), BOT_MOVEMENT_MODES.CHUNK_HOLD)

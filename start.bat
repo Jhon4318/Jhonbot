@@ -18,8 +18,10 @@ if %NODE_MAJOR% LSS 24 (
   exit /b 1
 )
 
+for /f "usebackq delims=" %%V in (`node -p "require('./package.json').version"`) do set "APP_VERSION=%%V"
+
 set "LOG_FILE=%USERPROFILE%\Desktop\bot-console-start.log"
-echo ===== Bedrock Bot Console 0.3.7 ===== > "%LOG_FILE%"
+echo ===== Bedrock Bot Console %APP_VERSION% ===== > "%LOG_FILE%"
 echo Started: %DATE% %TIME% >> "%LOG_FILE%"
 echo Node: >> "%LOG_FILE%"
 node --version >> "%LOG_FILE%" 2>&1

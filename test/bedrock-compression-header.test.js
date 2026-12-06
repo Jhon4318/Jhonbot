@@ -3,6 +3,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const vm = require('node:vm')
+const { readMainSource } = require('./helpers/main-source')
 const {
   NETWORK_SETTINGS_COMPRESSION_ORIGINAL,
   NETWORK_SETTINGS_COMPRESSION_MARKER,
@@ -79,7 +80,7 @@ test('patch is idempotent and fails closed for unknown source layouts', () => {
 test('main diagnostics contain only compression metadata, not authentication contents', () => {
   const fs = require('node:fs')
   const path = require('node:path')
-  const mainSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8')
+  const mainSource = readMainSource()
   assert.match(mainSource, /algorithmName/)
   assert.match(mainSource, /params\.compression_threshold/)
   assert.doesNotMatch(mainSource, /compression=.*params\.tokens|compression=.*JWT/i)

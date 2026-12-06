@@ -4,9 +4,11 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
+const { readMainSource } = require('./helpers/main-source')
+const { readRendererSource, readStyles } = require('./helpers/renderer-source')
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8')
-const renderer = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8')
+const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'index.html'), 'utf8')
+const renderer = readRendererSource()
 
 function elementIds (source) {
   return [...source.matchAll(/id="([^"]+)"/g)].map(match => match[1])
@@ -77,13 +79,13 @@ test('right panel is scoped to the selected Bot and keeps chat and logs visible'
 })
 
 test('registered Bots hide the empty-state message even though empty-state has a flex display rule', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   assert.match(renderer, /emptyState\.hidden\s*=\s*values\.length\s*>\s*0/)
   assert.match(styles, /\.empty-state\[hidden\]\s*\{\s*display:\s*none\s*!important;/)
 })
 
 test('Bot cards use shrink-safe rows and wrap their actions in narrow management panels', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   assert.match(styles, /\.management-bot-mainline\s*\{\s*display:\s*grid;/)
   assert.match(styles, /\.management-bot-bottomline\s*\{\s*display:\s*grid;/)
   assert.match(styles, /\.management-panel \.bot-main > div:last-child\s*\{\s*min-width:\s*0;/)
@@ -91,7 +93,7 @@ test('Bot cards use shrink-safe rows and wrap their actions in narrow management
 })
 
 test('Bot operation workspace and Bot controls stay fixed with no scrolling', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
   assert.ok(html.includes('class="control-panel-body"'))
   assert.equal(html.includes('control-panel-scroll'), false)
@@ -157,7 +159,7 @@ test('Bot list shows parent Bots only and the operation selector is scoped to th
 })
 
 test('registered Bot list uses compact single-row cards', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   assert.match(styles, /\.management-panel \.compact-bot-row\s*\{\s*display:\s*flex;/)
   assert.match(styles, /\.management-panel \.bot-card\s*\{\s*min-height:\s*34px;/)
   assert.match(styles, /\.control-panel \.control-select-row\s*\{\s*display:\s*grid;/)
@@ -191,13 +193,14 @@ test('chunk-hold mode still allows inventory dropping while preventing player-in
 
 
 test('selected Bot Mod workspace is readable, scrollable, and explains chunk-hold inventory limits', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   assert.match(styles, /\.selected-bot-panel\s*\{[^}]*overflow-y:\s*auto;/s)
   assert.match(styles, /#dashboardGrid \.selected-mod-summary\.selected-mod-switcher\s*\{[^}]*display:\s*grid;/s)
   assert.match(styles, /grid-template-columns:\s*repeat\(auto-fit, minmax\(78px, 1fr\)\)/)
   assert.match(styles, /#dashboardGrid \.selected-mod-switcher \.selected-mod-row\s*\{[^}]*width:\s*100%;/s)
   assert.match(styles, /\.selected-mod-switcher \.selected-mod-info span,[\s\S]*display:\s*none !important;/)
-  assert.match(styles, /\.selected-mod-operation-panel \.inventory-list\s*\{[^}]*min-height:\s*120px;/s)
+  // The compact rule later in the cascade wins over the earlier 120px value, so the effective minimum is 68px.
+  assert.match(styles, /\.selected-mod-operation-panel \.inventory-list\s*\{[^}]*min-height:\s*68px;/s)
   assert.match(html, /id="inventoryActionNote" class="inventory-action-note" hidden/)
   assert.match(renderer, /inventoryActionNote\.hidden = !connected \|\| playerMode/)
   assert.match(renderer, /inventorySelect\.disabled = !connected \|\| !items\.length/)
@@ -207,7 +210,7 @@ test('selected Bot Mod workspace is readable, scrollable, and explains chunk-hol
 
 
 test('Bot movement mode control is inside Bot operations and uses matching control styling', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   const controlStart = html.indexOf('data-panel-id="control"')
   const modPanelStart = html.indexOf('data-panel-id="selected-bot"')
   const movementMode = html.indexOf('id="botMovementMode"')
@@ -252,8 +255,8 @@ test('inventory panel offers individual and confirmed full-inventory dropping', 
 })
 
 test('individual and full inventory drops wait for Bedrock stack request responses', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
-  const dropModule = fs.readFileSync(path.join(__dirname, '..', 'src', 'inventory-drop.js'), 'utf8')
+  const main = readMainSource().replace(/\r\n/g, '\n')
+  const dropModule = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'inventory-drop.js'), 'utf8')
   assert.match(main, /await tossStackConfirmed\(agent, request\.item, request\.count\)/)
   assert.match(main, /await tossStackConfirmed\(agent, item, item\.count\)/)
   assert.match(dropModule, /itemStackResponse/)
@@ -263,10 +266,10 @@ test('individual and full inventory drops wait for Bedrock stack request respons
 
 
 test('Bedrock inventory drops do not require player movement mode', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
+  const main = readMainSource().replace(/\r\n/g, '\n')
   const singleStart = main.indexOf('async function tossBotItem')
   const bulkStart = main.indexOf('async function tossAllBotItems')
-  const bulkEnd = main.indexOf('function publishModuleStatus', bulkStart)
+  const bulkEnd = main.indexOf('\nmodule.exports', bulkStart)
   const singleDrop = main.slice(singleStart, bulkStart)
   const bulkDrop = main.slice(bulkStart, bulkEnd)
   assert.ok(singleStart >= 0 && bulkStart > singleStart && bulkEnd > bulkStart)
@@ -293,7 +296,7 @@ test('custom skins expose import, recent-skin quick switch and live PlayerSkin u
   }
   assert.ok(renderer.includes('api.importSkin(bot.id)'))
   assert.ok(renderer.includes('api.applySkinHistory({ botId: bot.id, index })'))
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
+  const main = readMainSource().replace(/\r\n/g, '\n')
   assert.ok(main.includes("client.queue('player_skin'"))
   assert.ok(main.includes('validateSkinLoginData(bot.skinData)'))
   assert.ok(main.includes('clientSkinToPlayerSkin({'))
@@ -305,8 +308,8 @@ test('custom skins expose import, recent-skin quick switch and live PlayerSkin u
 })
 
 test('registered server profiles expose edit controls and preserve the same destination ID', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8')
-  const preload = fs.readFileSync(path.join(__dirname, '..', 'src', 'preload.js'), 'utf8')
+  const main = readMainSource()
+  const preload = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'preload.js'), 'utf8')
   assert.ok(renderer.includes('openServerProfileForm(server)'))
   assert.ok(renderer.includes('api.updateServer({ ...payload, serverId: editingServerId })'))
   assert.ok(preload.includes("ipcRenderer.invoke('server:update', data)"))
@@ -316,9 +319,9 @@ test('registered server profiles expose edit controls and preserve the same dest
 })
 
 test('skin import uses separate file and folder dialogs so Windows can open individual files', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
-  const picker = fs.readFileSync(path.join(__dirname, '..', 'src', 'skin-import-dialog.js'), 'utf8')
-  assert.ok(main.includes('dialog.showMessageBox(mainWindow, skinImportChoiceOptions())'))
+  const main = readMainSource().replace(/\r\n/g, '\n')
+  const picker = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'skin-import-dialog.js'), 'utf8')
+  assert.ok(main.includes('dialog.showMessageBox(state.mainWindow, skinImportChoiceOptions())'))
   assert.ok(main.includes('skinImportFileDialogOptions()'))
   assert.ok(main.includes('skinImportFolderDialogOptions()'))
   assert.doesNotMatch(main, /properties:\s*\['openFile',\s*'openDirectory'/)
@@ -327,12 +330,12 @@ test('skin import uses separate file and folder dialogs so Windows can open indi
 })
 
 test('world chat and connection logs retain scrollable history rather than rendering only the newest few lines', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   assert.ok(renderer.includes('entries.slice(-150)'))
   assert.ok(renderer.includes('logList.children.length > 300'))
   assert.ok(styles.includes('.chat-panel .chat-messages') && styles.includes('overflow-y: auto'))
   assert.ok(styles.includes('.log-panel .log-list') && styles.includes('overflow-y: auto'))
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
+  const main = readMainSource().replace(/\r\n/g, '\n')
   assert.ok(main.includes("agent.on('chat'"))
   assert.ok(main.includes("recordBotChatMessage(bot, 'incoming'"))
 })
@@ -345,14 +348,14 @@ test('Skin Change is a selectable Mod inside the operation panel, not a separate
   assert.ok(renderer.includes("{ id: 'skin', name: 'スキン変更'"))
   assert.ok(renderer.includes("skinModuleCard').hidden = selectedId !== 'skin'"))
   assert.ok(renderer.includes("moduleSaveButton').hidden = selectedId === 'inventory' || selectedId === 'skin'"))
-  const registry = fs.readFileSync(path.join(__dirname, '..', 'src', 'mod-registry.js'), 'utf8')
-  const modules = fs.readFileSync(path.join(__dirname, '..', 'src', 'modules.js'), 'utf8')
+  const registry = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'mod-registry.js'), 'utf8')
+  const modules = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'modules.js'), 'utf8')
   assert.ok(registry.includes("id: 'skin', name: 'スキン変更'"))
   assert.ok(modules.includes("skin: Object.freeze({ assigned: false })"))
 })
 
 test('dashboard fit keeps inventory actions and chat composer visible while logs stay compact and scrollable', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   const fit = styles.slice(styles.lastIndexOf('0.9.1 screenshot fit'))
   assert.ok(fit.includes('height: clamp(72px, 10vh, 96px)'))
   assert.ok(fit.includes('.chat-panel .chat-form'))
@@ -364,8 +367,8 @@ test('dashboard fit keeps inventory actions and chat composer visible while logs
 
 
 test('PlayerSkin queue insertion is reported as pending server acceptance, not a completed skin change', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8')
-  const rendererSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8')
+  const main = readMainSource()
+  const rendererSource = readRendererSource()
   assert.ok(main.includes('[skin-packet] bot='))
   assert.ok(main.includes('stage=queued'))
   assert.ok(main.includes('[skin-packet-lifecycle]'))
@@ -374,7 +377,7 @@ test('PlayerSkin queue insertion is reported as pending server acceptance, not a
 })
 
 test('movement controls and diagnostics are compact enough for the fixed operations viewport', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
   assert.ok(html.includes('class="control-panel-body"'))
   assert.match(fit, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 32px\)/s)
@@ -386,8 +389,8 @@ test('movement controls and diagnostics are compact enough for the fixed operati
 })
 
 test('Bedrock world chat formats translation messages instead of showing raw translation keys', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
-  const formatter = fs.readFileSync(path.join(__dirname, '..', 'src', 'chat-format.js'), 'utf8')
+  const main = readMainSource().replace(/\r\n/g, '\n')
+  const formatter = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'chat-format.js'), 'utf8')
   assert.ok(main.includes('formatBedrockChatMessage(message, fallback)'))
   assert.ok(main.includes('messageObject || (translate ? { translate } : message)'))
   assert.ok(formatter.includes('multiplayer.player.joined'))
@@ -395,7 +398,7 @@ test('Bedrock world chat formats translation messages instead of showing raw tra
 })
 
 test('log history follows new entries and wraps complete messages inside the log panel', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   const fit = styles.slice(styles.lastIndexOf('0.9.4: preserve full connection messages'))
   assert.ok(renderer.includes('state.logAutoFollow'))
   assert.ok(renderer.includes("logList.addEventListener('scroll'"))
@@ -409,9 +412,9 @@ test('log history follows new entries and wraps complete messages inside the log
 })
 
 test('inventory icons use the Bedrock atlas and show a text fallback after image download failure', () => {
-  const icons = fs.readFileSync(path.join(__dirname, '..', 'src', 'item-textures.js'), 'utf8')
-  const inventory = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8')
-  assert.ok(html.includes('<script src="item-textures.js"></script>'))
+  const icons = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'js', 'item-textures.js'), 'utf8')
+  const inventory = readRendererSource()
+  assert.ok(html.includes('<script src="js/item-textures.js"></script>'))
   assert.ok(inventory.includes('window.bedrockItemTextures?.getTextureUrls(item)'))
   assert.ok(inventory.includes("image.addEventListener('error'"))
   assert.ok(inventory.includes('fallback.hidden = false'))
@@ -420,7 +423,7 @@ test('inventory icons use the Bedrock atlas and show a text fallback after image
 })
 
 test('inventory transfers wait for the Bedrock inventory window and the matching stack response', () => {
-  const operations = fs.readFileSync(path.join(__dirname, '..', 'src', 'inventory-ops.js'), 'utf8')
+  const operations = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'inventory-ops.js'), 'utf8')
   assert.ok(operations.includes('openPlayerInventory(agent)'))
   assert.ok(operations.includes('await waitForInventoryWindow(agent'))
   assert.ok(operations.includes('createItemStackResponseWaiter(agent, requestId'))
@@ -429,8 +432,8 @@ test('inventory transfers wait for the Bedrock inventory window and the matching
 })
 
 test('Control is the sprint latch and Shift is the sneak latch', () => {
-  const keyboard = fs.readFileSync(path.join(__dirname, '..', 'src', 'control-keys.js'), 'utf8')
-  const rendererSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer.js'), 'utf8')
+  const keyboard = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'js', 'control-keys.js'), 'utf8')
+  const rendererSource = readRendererSource()
   assert.ok(html.includes('data-toggle-control="sprint"'))
   assert.ok(html.includes('data-toggle-control="sneak"'))
   assert.ok(html.includes('<kbd>Ctrl</kbd>'))
@@ -443,9 +446,9 @@ test('Control is the sprint latch and Shift is the sneak latch', () => {
 })
 
 test('Persona BIN skins are sent after spawn without injecting custom skin data into Login or reconnecting', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
-  const importer = fs.readFileSync(path.join(__dirname, '..', 'src', 'skin-import.js'), 'utf8')
-  const parser = fs.readFileSync(path.join(__dirname, '..', 'src', 'skin-bin.js'), 'utf8')
+  const main = readMainSource().replace(/\r\n/g, '\n')
+  const importer = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'skin-import.js'), 'utf8')
+  const parser = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'skin-bin.js'), 'utf8')
   assert.ok(importer.includes('decodeTsukuyomiPersonaSkinBin'))
   assert.ok(importer.includes('personaBin?.resourcePatch'))
   assert.ok(parser.includes('parsePersonaMetadataTail'))
@@ -460,7 +463,7 @@ test('Persona BIN skins are sent after spawn without injecting custom skin data 
 
 
 test('inventory screen uses Bedrock 1.26.60 OpenInventory action for cross-section transfers', () => {
-  const operations = fs.readFileSync(path.join(__dirname, '..', 'src', 'inventory-ops.js'), 'utf8')
+  const operations = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'inventory-ops.js'), 'utf8')
   assert.ok(operations.includes('action_id: 6'))
   assert.ok(operations.includes("queue('interact', packet)"))
   assert.ok(operations.includes('await waitForInventoryWindow(agent'))
@@ -471,14 +474,14 @@ test('inventory UI displays enchantment labels and locks slots during confirmed 
   assert.ok(renderer.includes('inventory-item-enchantments'))
   assert.ok(renderer.includes('inventory-enchantment-mark'))
   assert.ok(renderer.includes('state.inventoryMovePending'))
-  const actions = fs.readFileSync(path.join(__dirname, '..', 'src', 'bot-actions.js'), 'utf8')
+  const actions = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'bot-actions.js'), 'utf8')
   assert.ok(actions.includes('extractItemEnchantments'))
   assert.ok(actions.includes('enchantments: extractItemEnchantments(item, agent.registry)'))
 })
 
 test('friend-world selection, guest reconnect and active Mods distinguish automatic reconnects', () => {
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8').replace(/\r\n/g, '\n')
-  const policy = fs.readFileSync(path.join(__dirname, '..', 'src', 'reconnect-policy.js'), 'utf8')
+  const main = readMainSource().replace(/\r\n/g, '\n')
+  const policy = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'reconnect-policy.js'), 'utf8')
   assert.ok(main.includes('askForWorldSelection(bot, sessions, attemptId, options.reconnect === true)'))
   assert.ok(main.includes('onDiagnostics: createNethernetDiagnosticHandler(bot, attemptId)'))
   assert.ok(main.includes('writeDiagnosticLog(`[nethernet] bot=${bot.id}'))
@@ -497,7 +500,7 @@ test('friend-world selection, guest reconnect and active Mods distinguish automa
 })
 
 test('Bot operation viewport is fixed and every control remains inside it without scrolling', () => {
-  const styles = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8')
+  const styles = readStyles()
   const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
   assert.match(fit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow: hidden !important/s)
   assert.match(fit, /#dashboardGrid\[data-active-view="operations"\] > \[data-panel-id="control"\][\s\S]*height: 100% !important/s)

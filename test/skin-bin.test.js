@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { readVarInt, decodeTsukuyomiPersonaSkinBin } = require('../src/skin-bin')
+const { readVarInt, decodeTsukuyomiPersonaSkinBin } = require('../src/lib/skin-bin')
 
 function varInt (value) {
   const bytes = []

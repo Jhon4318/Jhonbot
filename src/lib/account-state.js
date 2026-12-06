@@ -22,14 +22,4 @@ function assertCanJoinWorld (bot) {
   return true
 }
 
-function accountStatusLabel (status) {
-  return ({
-    unverified: '未認証・未確認',
-    saved: '認証情報保存済み・再確認待ち',
-    authenticating: '認証中',
-    authenticated: '認証済み',
-    error: '認証エラー'
-  })[status] || '未確認'
-}
-
-module.exports = { assertCanAuthenticate, assertCanJoinWorld, accountStatusLabel }
+module.exports = { assertCanAuthenticate, assertCanJoinWorld }

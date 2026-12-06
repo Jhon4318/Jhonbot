@@ -4,7 +4,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const vm = require('node:vm')
-const { HOLD_KEYS, TOGGLE_KEYS } = require('../src/control-keys')
+const { HOLD_KEYS, TOGGLE_KEYS } = require('../src/renderer/js/control-keys')
 
 test('movement keys remain hold controls', () => {
   assert.deepEqual(HOLD_KEYS, { KeyW: 'forward', KeyA: 'left', KeyS: 'back', KeyD: 'right', Space: 'jump' })
@@ -18,7 +18,7 @@ test('Control toggles sprint and Shift toggles sneak on both sides of the keyboa
 })
 
 test('control key browser script does not collide with renderer top-level declarations', () => {
-  const source = fs.readFileSync(require.resolve('../src/control-keys'), 'utf8')
+  const source = fs.readFileSync(require.resolve('../src/renderer/js/control-keys'), 'utf8')
   const context = vm.createContext({ window: {} })
 
   new vm.Script(source, { filename: 'control-keys.js' }).runInContext(context)

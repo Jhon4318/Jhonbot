@@ -5,7 +5,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs/promises')
 const os = require('node:os')
 const path = require('node:path')
-const { createEncryptedAuthCacheFactory, hasEncryptedAuthCache, decryptToString } = require('../src/auth-cache')
+const { createEncryptedAuthCacheFactory, hasEncryptedAuthCache, decryptToString } = require('../src/lib/auth-cache')
 
 async function temporaryDirectory () {
   return fs.mkdtemp(path.join(os.tmpdir(), 'bedrock-auth-cache-'))

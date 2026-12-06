@@ -6,7 +6,7 @@ const fs = require('node:fs')
 const fsPromises = require('node:fs/promises')
 const os = require('node:os')
 const path = require('node:path')
-const { findExistingUserDataPath, hasSavedProfileData } = require('../src/user-data-path')
+const { findExistingUserDataPath, hasSavedProfileData } = require('../src/lib/user-data-path')
 
 async function withTempTree (run) {
   const root = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'jhonbot-userdata-'))

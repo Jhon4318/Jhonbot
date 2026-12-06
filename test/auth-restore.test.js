@@ -1,7 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { restoreSavedAuthflow } = require('../src/auth-restore')
+const { restoreSavedAuthflow } = require('../src/lib/auth-restore')
 
 test('restores an Authflow from the existing encrypted cache without prompting again', async () => {
   const authflow = { getXboxToken: async () => ({ XSTSToken: 'token', userXUID: '123' }) }

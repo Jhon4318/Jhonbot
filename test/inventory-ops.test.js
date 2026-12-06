@@ -3,7 +3,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { EventEmitter } = require('node:events')
-const { toBedrockInventorySlot, selectHotbarSlot, openPlayerInventory, moveInventorySlotConfirmed } = require('../src/inventory-ops')
+const { toBedrockInventorySlot, selectHotbarSlot, openPlayerInventory, moveInventorySlotConfirmed } = require('../src/lib/inventory-ops')
 
 function createAgent (source, destination = null) {
   const agent = new EventEmitter()

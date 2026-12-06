@@ -7,7 +7,7 @@ const {
   skinImportChoiceOptions,
   skinImportFileDialogOptions,
   skinImportFolderDialogOptions
-} = require('../src/skin-import-dialog')
+} = require('../src/lib/skin-import-dialog')
 
 test('skin import lets the user choose file selection or folder selection explicitly', () => {
   const choice = skinImportChoiceOptions()

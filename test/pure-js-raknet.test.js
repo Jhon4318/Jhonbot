@@ -6,6 +6,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
 const packageJson = require('../package.json')
+const { readMainSource } = require('./helpers/main-source')
 const {
   EXPECTED_VERSION,
   EXPECTED_NETHERNET_VERSION,
@@ -67,7 +68,7 @@ const {
 const { ATTACH_IDENTITY_ORIGINAL } = require('../scripts/patch-nethernet-sdp')
 
 const projectRoot = path.join(__dirname, '..')
-const mainSource = fs.readFileSync(path.join(projectRoot, 'src', 'main.js'), 'utf8')
+const mainSource = readMainSource()
 const patchSource = fs.readFileSync(path.join(projectRoot, 'scripts', 'patch-bedrock-protocol.js'), 'utf8')
 
 test('expects the package version actually published by the pinned HTTP-capable commit', () => {
