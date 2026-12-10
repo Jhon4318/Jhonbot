@@ -67,3 +67,6 @@ window.addEventListener('blur', releaseAllHeldInputs)
 
 // If a key was held while switching away from the app, release it when focus returns.
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAllHeldInputs() })
+
+// The lists show as many rows as fit the window, so fit them again when the window is resized.
+window.addEventListener('resize', scheduleListFit)

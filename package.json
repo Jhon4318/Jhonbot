@@ -1,13 +1,14 @@
 {
   "name": "bedrock-bot-console",
-  "version": "0.9.14",
+  "version": "0.1.0",
   "private": true,
   "description": "Minecraft Bedrock 1.26.60 bot console with master-detail dashboard layout",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis --x64 --publish never",
-    "check": "node scripts/check-syntax.js && node scripts/validate-build-config.js && node --test",
+    "lint": "eslint .",
+    "check": "node scripts/check-syntax.js && eslint . && node scripts/validate-build-config.js && node --test",
     "postinstall": "node scripts/patch-bedrock-protocol.js && node scripts/patch-mineflayer-bedrock-containers.js && node scripts/patch-mineflayer-bedrock-dimensions.js",
     "prestart": "node scripts/patch-bedrock-protocol.js && node scripts/patch-mineflayer-bedrock-containers.js && node scripts/patch-mineflayer-bedrock-dimensions.js"
   },
@@ -16,13 +17,13 @@
   },
   "dependencies": {
     "bedrock-protocol": "github:PrismarineJS/bedrock-protocol#b4160368b7e5272ccdd435f75459220c167fe4e4",
+    "fflate": "^0.8.2",
     "mineflayer": "https://github.com/Pix3lPirat3/mineflayer/archive/b24015aeeec68a5c94f54444f104f0e563595a30.tar.gz",
     "mineflayer-pathfinder": "2.4.5",
+    "pngjs": "^7.0.0",
     "prismarine-auth": "3.1.1",
     "snappyjs": "0.7.0",
-    "vec3": "^0.1.7",
-    "fflate": "^0.8.2",
-    "pngjs": "^7.0.0"
+    "vec3": "^0.1.7"
   },
   "overrides": {
     "@shinyoshiaki/binary-data": "npm:@seydx/binary-data@0.6.2",
@@ -33,7 +34,9 @@
   },
   "devDependencies": {
     "electron": "45.2.1",
-    "electron-builder": "26.18.1"
+    "electron-builder": "26.18.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0"
   },
   "build": {
     "appId": "com.jhonbot.bedrockbotconsole",

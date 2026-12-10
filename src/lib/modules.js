@@ -55,7 +55,6 @@ function normalizeContainerItems (containerSupply) {
 }
 
 function normalizeBotModules (input = {}) {
-  const inventory = input.inventory || {}
   const itemUse = input.itemUse || {}
   const containerSupply = input.containerSupply || {}
   const autoFishing = input.autoFishing || {}

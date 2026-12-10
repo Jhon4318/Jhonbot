@@ -1,4 +1,4 @@
-/* 0.8.1: viewport-fitted workspaces (no dashboard or panel scrolling) */
+/* viewport-fitted workspaces (no dashboard or panel scrolling) */
 html, body {
   width: 100%;
   height: 100%;
@@ -23,11 +23,11 @@ body { min-height: 0; }
   min-height: 58px;
   flex: 0 0 58px;
 }
-.brand-mark { width: 32px; height: 32px; border-radius: 9px; font-size: 18px; }
-.brand-title { font-size: 14px; }
-.brand-subtitle { font-size: 9px; }
-.version-chip { padding: 5px 9px; font-size: 8px; }
-.version-chip span { font-size: 9px; }
+.brand-mark { width: 32px; height: 32px; border-radius: 9px; font-size: calc(18px * var(--font-scale, 1)); }
+.brand-title { font-size: calc(14px * var(--font-scale, 1)); }
+.brand-subtitle { font-size: calc(11.5px * var(--font-scale, 1)); }
+.version-chip { padding: 5px 9px; font-size: calc(11px * var(--font-scale, 1)); }
+.version-chip span { font-size: calc(11.5px * var(--font-scale, 1)); }
 .workspace-tabs {
   flex: 0 0 42px;
   height: 42px;
@@ -45,7 +45,7 @@ body { min-height: 0; }
   border-radius: 8px;
   color: #aebbd0;
   background: #1b2230;
-  font-size: 10px;
+  font-size: calc(12px * var(--font-scale, 1));
   font-weight: 700;
 }
 .workspace-tab[aria-pressed="true"] {
@@ -58,7 +58,7 @@ body { min-height: 0; }
   min-width: 0;
   margin-left: auto;
   color: #78869d;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -125,7 +125,7 @@ main#dashboardGrid {
 }
 #dashboardGrid .panel-heading > div { min-width: 0; }
 #dashboardGrid .step-chip,
-#dashboardGrid .count-label { padding: 4px 7px; font-size: 8px; }
+#dashboardGrid .count-label { padding: 4px 7px; font-size: calc(11px * var(--font-scale, 1)); }
 #dashboardGrid .panel-layout-tools,
 #dashboardGrid .panel-resize-handle { display: none !important; }
 #dashboardGrid .panel-drag-handle { cursor: default; }
@@ -142,8 +142,8 @@ main#dashboardGrid {
   gap: 12px;
   overflow: hidden;
 }
-.intro-row .eyebrow { font-size: 8px; letter-spacing: 1.4px; }
-.intro-row h1 { margin: 0; font-size: 19px; line-height: 1.15; }
+.intro-row .eyebrow { font-size: calc(11px * var(--font-scale, 1)); letter-spacing: 1.4px; }
+.intro-row h1 { margin: 0; font-size: calc(19px * var(--font-scale, 1)); line-height: 1.15; }
 .intro-row p { display: none; }
 .summary-cards { gap: 7px; }
 .summary-card {
@@ -151,17 +151,17 @@ main#dashboardGrid {
   padding: 5px 9px;
   border-radius: 8px;
 }
-.summary-card span { font-size: 8px; }
-.summary-card strong { font-size: 17px; margin-top: 1px; }
+.summary-card span { font-size: calc(11px * var(--font-scale, 1)); }
+.summary-card strong { font-size: calc(17px * var(--font-scale, 1)); margin-top: 1px; }
 #dashboardGrid .layout-reset-button { display: none; }
 
 .add-panel .bot-form { margin-top: 9px; }
 .add-panel .bot-form-simple { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .add-panel .field { gap: 4px; }
-.add-panel .field span { font-size: 9px; }
-.add-panel .field input { height: 33px; font-size: 11px; }
-.add-panel .primary-button { min-height: 33px; padding: 0 13px; font-size: 10px; }
-.add-panel .notice-line { margin-top: 7px; font-size: 9px; line-height: 1.3; }
+.add-panel .field span { font-size: calc(11.5px * var(--font-scale, 1)); }
+.add-panel .field input { height: 33px; font-size: calc(12.5px * var(--font-scale, 1)); }
+.add-panel .primary-button { min-height: 33px; padding: 0 13px; font-size: calc(12px * var(--font-scale, 1)); }
+.add-panel .notice-line { margin-top: 7px; font-size: calc(11.5px * var(--font-scale, 1)); line-height: 1.3; }
 
 .server-panel .server-form {
   grid-template-columns: minmax(110px, .8fr) minmax(170px, 1.4fr) 82px minmax(170px, 1.2fr) auto;
@@ -169,10 +169,10 @@ main#dashboardGrid {
   margin-top: 9px;
 }
 .server-panel .field { gap: 4px; }
-.server-panel .field span { font-size: 9px; }
+.server-panel .field span { font-size: calc(11.5px * var(--font-scale, 1)); }
 .server-panel .field input,
-.server-panel .server-form select { height: 33px; font-size: 10px; }
-.server-panel .primary-button { min-height: 33px; padding: 0 10px; font-size: 9px; }
+.server-panel .server-form select { height: 33px; font-size: calc(12px * var(--font-scale, 1)); }
+.server-panel .primary-button { min-height: 33px; padding: 0 10px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .server-panel .server-presets {
   min-height: 25px;
   margin-top: 6px;
@@ -180,7 +180,7 @@ main#dashboardGrid {
   gap: 9px;
   overflow: hidden;
 }
-.server-panel .server-presets .secondary-button { min-height: 25px; padding: 0 8px; font-size: 9px; }
+.server-panel .server-presets .secondary-button { min-height: 25px; padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .server-panel .server-presets .tiny { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .server-panel .server-profile-list {
   flex: 1 1 auto;
@@ -202,11 +202,11 @@ main#dashboardGrid {
   overflow: hidden;
 }
 .server-panel .server-profile-info { gap: 2px; }
-.server-panel .server-profile-name { font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.server-panel .server-profile-address { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.server-panel .server-profile-name { font-size: calc(11.5px * var(--font-scale, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.server-panel .server-profile-address { font-size: calc(11.5px * var(--font-scale, 1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .server-panel .server-profile-actions { flex: 0 0 auto; gap: 4px; }
-.server-panel .server-profile-actions button { min-height: 25px; padding: 0 7px; font-size: 9px; }
-.server-panel .server-empty { padding: 5px; font-size: 9px; }
+.server-panel .server-profile-actions button { min-height: 25px; padding: 0 7px; font-size: calc(11.5px * var(--font-scale, 1)); }
+.server-panel .server-empty { padding: 5px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .panel-pager {
   flex: 0 0 24px;
   min-height: 24px;
@@ -215,7 +215,7 @@ main#dashboardGrid {
   align-items: center;
   gap: 9px;
   color: #93a0b6;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
 }
 .panel-pager:empty { display: none; }
 .panel-pager button {
@@ -225,7 +225,7 @@ main#dashboardGrid {
   border-radius: 6px;
   background: #202a3b;
   color: #dce5f4;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
 }
 .panel-pager button:disabled { opacity: .35; }
 
@@ -252,9 +252,9 @@ main#dashboardGrid {
   overflow: hidden;
 }
 .bots-panel .bot-main { grid-column: 1; grid-row: 1; gap: 7px; }
-.bots-panel .bot-avatar { width: 27px; height: 27px; flex-basis: 27px; border-radius: 7px; font-size: 11px; }
-.bots-panel .bot-name { font-size: 10px; }
-.bots-panel .bot-player { margin-top: 2px; font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bots-panel .bot-avatar { width: 27px; height: 27px; flex-basis: 27px; border-radius: 7px; font-size: calc(12.5px * var(--font-scale, 1)); }
+.bots-panel .bot-name { font-size: calc(12px * var(--font-scale, 1)); }
+.bots-panel .bot-player { margin-top: 2px; font-size: calc(11.5px * var(--font-scale, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bots-panel .bot-target-area {
   grid-column: 2;
   grid-row: 1;
@@ -266,11 +266,11 @@ main#dashboardGrid {
   gap: 4px;
   overflow: hidden;
 }
-.bots-panel .bot-target-select { flex: 0 0 100%; width: 100%; height: 29px; padding: 0 6px; font-size: 9px; }
+.bots-panel .bot-target-select { flex: 0 0 100%; width: 100%; height: 29px; padding: 0 6px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .bots-panel .bot-target-area .target-current { flex: 0 0 100%; }
-.bots-panel .realm-invite-input { flex: 1 1 110px; width: auto; min-width: 90px; min-height: 25px; height: 25px; padding: 0 6px; font-size: 9px; }
-.bots-panel .lan-search-button { min-height: 25px; padding: 0 7px; font-size: 9px; }
-.bots-panel .target-current { font-size: 8px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bots-panel .realm-invite-input { flex: 1 1 110px; width: auto; min-width: 90px; min-height: 25px; height: 25px; padding: 0 6px; font-size: calc(11.5px * var(--font-scale, 1)); }
+.bots-panel .lan-search-button { min-height: 25px; padding: 0 7px; font-size: calc(11.5px * var(--font-scale, 1)); }
+.bots-panel .target-current { font-size: calc(11px * var(--font-scale, 1)); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bots-panel .bot-status-stack {
   grid-column: 1;
   grid-row: 2;
@@ -279,7 +279,7 @@ main#dashboardGrid {
   flex-wrap: wrap;
   gap: 4px;
 }
-.bots-panel .status { padding: 4px 7px; font-size: 8px; }
+.bots-panel .status { padding: 4px 7px; font-size: calc(11px * var(--font-scale, 1)); }
 .bots-panel .status::before { width: 4px; height: 4px; }
 .bots-panel .bot-actions {
   grid-column: 1 / -1;
@@ -290,7 +290,7 @@ main#dashboardGrid {
   gap: 4px;
   overflow: hidden;
 }
-.bots-panel .bot-actions button { min-height: 25px; padding: 0 8px; font-size: 9px; white-space: nowrap; }
+.bots-panel .bot-actions button { min-height: 25px; padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); white-space: nowrap; }
 .bots-panel .bot-server-info {
   display: block;
   grid-column: 1 / -1;
@@ -307,17 +307,17 @@ main#dashboardGrid {
   text-overflow: ellipsis;
 }
 .bots-panel .empty-state { margin: 12px 0 0; gap: 3px; }
-.bots-panel .empty-icon { width: 26px; height: 26px; margin-bottom: 2px; font-size: 17px; }
-.bots-panel .empty-state strong { font-size: 10px; }
-.bots-panel .empty-state span { font-size: 9px; }
+.bots-panel .empty-icon { width: 26px; height: 26px; margin-bottom: 2px; font-size: calc(17px * var(--font-scale, 1)); }
+.bots-panel .empty-state strong { font-size: calc(12px * var(--font-scale, 1)); }
+.bots-panel .empty-state span { font-size: calc(11.5px * var(--font-scale, 1)); }
 
 .control-panel .control-select-row {
   margin-top: 8px;
 }
-.control-panel .selected-bot-info { min-height: 31px; padding: 0 8px; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.control-panel .auto-reconnect-status { grid-column: 1 / -1; min-height: 27px; padding: 0 8px; font-size: 9px; }
+.control-panel .selected-bot-info { min-height: 31px; padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.control-panel .auto-reconnect-status { grid-column: 1 / -1; min-height: 27px; padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .control-panel .subheading { gap: 5px; }
-.control-panel .secondary-button { padding: 5px 7px; font-size: 8px; }
+.control-panel .secondary-button { padding: 5px 7px; font-size: calc(11px * var(--font-scale, 1)); }
 
 .interaction-panel .interaction-grid {
   flex: 1 1 auto;
@@ -346,13 +346,13 @@ main#dashboardGrid {
   overflow: hidden;
 }
 .interaction-panel .chat-message { max-width: 100%; padding: 4px 6px; }
-.interaction-panel .chat-message-meta { margin-bottom: 2px; font-size: 7px; }
-.interaction-panel .chat-message-text { font-size: 9px; line-height: 1.3; }
+.interaction-panel .chat-message-meta { margin-bottom: 2px; font-size: calc(10.5px * var(--font-scale, 1)); }
+.interaction-panel .chat-message-text { font-size: calc(11.5px * var(--font-scale, 1)); line-height: 1.3; }
 .interaction-panel .chat-form { flex: 0 0 auto; margin-top: 0; gap: 5px; }
-.interaction-panel .chat-form textarea { min-height: 32px; max-height: 32px; height: 32px; resize: none; padding: 6px; font-size: 9px; } overflow: hidden;
-.interaction-panel .chat-form .primary-button { min-height: 32px; padding: 0 9px; font-size: 9px; }
+.interaction-panel .chat-form textarea { min-height: 32px; max-height: 32px; height: 32px; resize: none; padding: 6px; font-size: calc(11.5px * var(--font-scale, 1)); } overflow: hidden;
+.interaction-panel .chat-form .primary-button { min-height: 32px; padding: 0 9px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .interaction-panel .chat-card > .goto-note { display: none; }
-.interaction-panel .inventory-status { flex: 0 0 auto; margin: 0; font-size: 8px; }
+.interaction-panel .inventory-status { flex: 0 0 auto; margin: 0; font-size: calc(11px * var(--font-scale, 1)); }
 .interaction-panel .inventory-list {
   flex: 1 1 auto;
   min-height: 60px;
@@ -363,10 +363,10 @@ main#dashboardGrid {
 .interaction-panel .inventory-item-row { grid-template-columns: 70px minmax(0, 1fr) auto; gap: 5px; padding: 4px 3px; }
 .interaction-panel .inventory-slot,
 .interaction-panel .inventory-item-name,
-.interaction-panel .inventory-item-count { font-size: 9px; }
+.interaction-panel .inventory-item-count { font-size: calc(11.5px * var(--font-scale, 1)); }
 .interaction-panel .drop-item-form { flex: 0 0 auto; grid-template-columns: minmax(0, 1fr) 48px; gap: 5px; margin-top: 0; }
 .interaction-panel .drop-item-form .field { gap: 3px; }
-.interaction-panel .drop-item-form .field span { font-size: 8px; }
+.interaction-panel .drop-item-form .field span { font-size: calc(11px * var(--font-scale, 1)); }
 .interaction-panel .drop-item-form .primary-button { grid-column: 1 / -1; min-height: 29px; }
 
 .mod-store-panel .mod-catalog-list {
@@ -379,13 +379,13 @@ main#dashboardGrid {
   overflow: hidden;
 }
 .mod-store-panel .mod-catalog-card { min-height: 0; padding: 8px; gap: 5px; overflow: hidden; }
-.mod-store-panel .mod-catalog-title strong { font-size: 11px; }
+.mod-store-panel .mod-catalog-title strong { font-size: calc(12.5px * var(--font-scale, 1)); }
 .mod-store-panel .mod-catalog-title span,
-.mod-store-panel .mod-catalog-card p { font-size: 9px; line-height: 1.4; }
-.mod-store-panel .mod-catalog-card button { min-height: 28px; padding: 0 10px; font-size: 9px; }
+.mod-store-panel .mod-catalog-card p { font-size: calc(11.5px * var(--font-scale, 1)); line-height: 1.4; }
+.mod-store-panel .mod-catalog-card button { min-height: 28px; padding: 0 10px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .mod-store-panel .mod-installed,
-.mod-store-panel .mod-not-installed { padding: 3px 6px; font-size: 7px; }
-.module-panel .module-selected { flex: 0 0 auto; margin: 8px 0; padding: 6px 8px; font-size: 9px; }
+.mod-store-panel .mod-not-installed { padding: 3px 6px; font-size: calc(10.5px * var(--font-scale, 1)); }
+.module-panel .module-selected { flex: 0 0 auto; margin: 8px 0; padding: 6px 8px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .module-panel .module-grid {
   flex: 1 1 auto;
   min-height: 0;
@@ -401,18 +401,18 @@ main#dashboardGrid {
   gap: 6px;
   overflow: hidden;
 }
-.module-panel .module-card-heading h3 { font-size: 11px; }
-.module-panel .module-assignment { font-size: 8px; }
-.module-panel .module-card .muted { font-size: 9px; line-height: 1.4; }
+.module-panel .module-card-heading h3 { font-size: calc(12.5px * var(--font-scale, 1)); }
+.module-panel .module-assignment { font-size: calc(11px * var(--font-scale, 1)); }
+.module-panel .module-card .muted { font-size: calc(11.5px * var(--font-scale, 1)); line-height: 1.4; }
 .module-panel .module-card .field { gap: 3px; }
-.module-panel .module-card .field span { font-size: 9px; }
+.module-panel .module-card .field span { font-size: calc(11.5px * var(--font-scale, 1)); }
 .module-panel .module-card .field input,
-.module-panel .module-card .field select { height: 29px; font-size: 9px; }
+.module-panel .module-card .field select { height: 29px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .module-panel .module-inline-fields { gap: 5px; }
 .module-panel .module-coordinate-fields { gap: 5px; }
 .module-panel .module-actions { gap: 4px; }
-.module-panel .module-actions button { min-height: 28px; padding: 0 8px; font-size: 9px; }
-.module-panel .module-status { min-height: 24px; padding: 4px 7px; font-size: 9px; }
+.module-panel .module-actions button { min-height: 28px; padding: 0 8px; font-size: calc(11.5px * var(--font-scale, 1)); }
+.module-panel .module-status { min-height: 24px; padding: 4px 7px; font-size: calc(11.5px * var(--font-scale, 1)); }
 .module-panel .module-save-row { flex: 0 0 auto; margin-top: 6px; }
 .module-panel .module-footnote { display: none; }
 
@@ -426,14 +426,14 @@ main#dashboardGrid {
 @media (max-width: 1050px) {
   .app-shell { padding-left: 9px; padding-right: 9px; }
   .workspace-tab { padding: 0 10px; }
-  .workspace-note { font-size: 8px; }
+  .workspace-note { font-size: calc(11px * var(--font-scale, 1)); }
 }
 @media (max-width: 720px) {
   .topbar { gap: 7px; }
   .brand-subtitle { display: none; }
   .version-chip { padding: 4px 6px; letter-spacing: 0; }
   .workspace-tabs { gap: 4px; overflow: hidden; }
-  .workspace-tab { min-width: 0; padding: 0 7px; font-size: 9px; }
+  .workspace-tab { min-width: 0; padding: 0 7px; font-size: calc(11.5px * var(--font-scale, 1)); }
   .workspace-note { display: none; }
   #dashboardGrid[data-active-view="mods"] > [data-panel-id="mod-store"] { grid-column: 1 / -1 !important; }
   #dashboardGrid[data-active-view="mods"] > [data-panel-id="module-operations"] { grid-column: 1 / -1 !important; }

@@ -37,6 +37,39 @@ window.addEventListener('unhandledrejection', (event) => {
   event.preventDefault()
 })
 
+// Number of rows one page of the Bot list and of the registered destinations shows. fitListRows() picks the
+// largest value (2 to 6) at which the whole left column still fits in the window, by drawing and measuring.
+let listRowLimit = 3
+let listFitScheduled = false
+let listFitRunning = false
+
+function listPageSize () {
+  return listRowLimit
+}
+
+function scheduleListFit () {
+  if (listFitScheduled || listFitRunning) return
+  listFitScheduled = true
+  requestAnimationFrame(() => { listFitScheduled = false; fitListRows() })
+}
+
+function fitListRows () {
+  const panel = document.querySelector('.management-panel')
+  if (!panel || panel.clientHeight === 0) return
+  listFitRunning = true
+  try {
+    const optimistic = Math.max(3, Math.min(6, Math.floor((window.innerHeight - 330) / 100)))
+    for (let rows = optimistic; rows >= 2; rows--) {
+      listRowLimit = rows
+      renderBotRows()
+      renderServerProfileRows()
+      if (panel.scrollHeight <= panel.clientHeight + 1) break
+    }
+  } finally {
+    listFitRunning = false
+  }
+}
+
 function createElement (tag, className, text) {
   const node = document.createElement(tag)
   if (className) node.className = className

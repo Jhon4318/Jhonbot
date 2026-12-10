@@ -44,7 +44,9 @@ test('master-detail dashboard HTML is balanced and uses unique IDs', () => {
 })
 
 test('workspace uses one always-visible dashboard without tabs', () => {
-  assert.ok(html.includes('class="dashboard-overview"'))
+  // The summary cards live in the top bar, next to the version chips, so no separate title row costs height.
+  assert.ok(/<header class="topbar">[\s\S]*class="summary-cards"[\s\S]*id="botCount"[\s\S]*id="onlineCount"[\s\S]*<\/header>/.test(html))
+  assert.equal(html.includes('dashboard-overview'), false)
   assert.ok(html.includes('id="dashboardGrid" class="dashboard-grid"'))
   assert.equal(html.includes('workspace-tabs'), false)
   assert.equal(html.includes('data-view-target'), false)
@@ -94,7 +96,7 @@ test('Bot cards use shrink-safe rows and wrap their actions in narrow management
 
 test('Bot operation workspace and Bot controls stay fixed with no scrolling', () => {
   const styles = readStyles()
-  const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
+  const fit = styles.slice(styles.lastIndexOf('fixed-height operations workspace'))
   assert.ok(html.includes('class="control-panel-body"'))
   assert.equal(html.includes('control-panel-scroll'), false)
   assert.match(fit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow: hidden !important/s)
@@ -356,7 +358,7 @@ test('Skin Change is a selectable Mod inside the operation panel, not a separate
 
 test('dashboard fit keeps inventory actions and chat composer visible while logs stay compact and scrollable', () => {
   const styles = readStyles()
-  const fit = styles.slice(styles.lastIndexOf('0.9.1 screenshot fit'))
+  const fit = styles.slice(styles.lastIndexOf('screenshot fit'))
   assert.ok(fit.includes('height: clamp(72px, 10vh, 96px)'))
   assert.ok(fit.includes('.chat-panel .chat-form'))
   assert.ok(fit.includes('min-height: 35px'))
@@ -378,7 +380,7 @@ test('PlayerSkin queue insertion is reported as pending server acceptance, not a
 
 test('movement controls and diagnostics are compact enough for the fixed operations viewport', () => {
   const styles = readStyles()
-  const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
+  const fit = styles.slice(styles.lastIndexOf('fixed-height operations workspace'))
   assert.ok(html.includes('class="control-panel-body"'))
   assert.match(fit, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 32px\)/s)
   assert.match(fit, /\.control-panel \.dpad\s*\{[^}]*repeat\(3, 27px\)/s)
@@ -399,7 +401,7 @@ test('Bedrock world chat formats translation messages instead of showing raw tra
 
 test('log history follows new entries and wraps complete messages inside the log panel', () => {
   const styles = readStyles()
-  const fit = styles.slice(styles.lastIndexOf('0.9.4: preserve full connection messages'))
+  const fit = styles.slice(styles.lastIndexOf('preserve full connection messages'))
   assert.ok(renderer.includes('state.logAutoFollow'))
   assert.ok(renderer.includes("logList.addEventListener('scroll'"))
   assert.ok(renderer.includes('requestAnimationFrame'))
@@ -501,7 +503,7 @@ test('friend-world selection, guest reconnect and active Mods distinguish automa
 
 test('Bot operation viewport is fixed and every control remains inside it without scrolling', () => {
   const styles = readStyles()
-  const fit = styles.slice(styles.lastIndexOf('0.9.14: fixed-height operations workspace'))
+  const fit = styles.slice(styles.lastIndexOf('fixed-height operations workspace'))
   assert.match(fit, /#dashboardGrid\[data-active-view="operations"\]\s*\{[^}]*overflow: hidden !important/s)
   assert.match(fit, /#dashboardGrid\[data-active-view="operations"\] > \[data-panel-id="control"\][\s\S]*height: 100% !important/s)
   assert.match(fit, /\.control-panel \.control-layout\s*\{[\s\S]*min-height: 0 !important/s)

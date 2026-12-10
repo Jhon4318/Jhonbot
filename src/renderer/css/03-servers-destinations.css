@@ -1,6 +1,6 @@
-/* 0.3.3 server profiles and per-Bot destinations */
+/* server profiles and per-Bot destinations */
 .bot-status-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-.status.account-status { font-size: 9px; }
+.status.account-status { font-size: calc(11.5px * var(--font-scale, 1)); }
 .status.account-status.authenticated { color: var(--green); background: #193c36; }
 .status.account-status.authenticating { color: var(--yellow); background: #3e3524; }
 .status.account-status.error { color: var(--red); background: #432b36; }
@@ -22,11 +22,11 @@
   .bot-actions { justify-content: start; }
 }
 
-/* 0.3.3 destination management */
+/* destination management */
 .bot-form-simple { grid-template-columns: minmax(220px, 420px) auto; justify-content: start; }
 .bot-form-simple .primary-button { grid-column: auto; }
 .server-form { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(200px, 1.5fr) 100px minmax(210px, 1.5fr) auto; gap: 10px; align-items: end; margin-top: 18px; }
-.server-form select, .bot-target-select { width: 100%; min-width: 0; height: 41px; padding: 0 10px; color: var(--text); background: #111722; border: 1px solid #354057; border-radius: 8px; outline: none; font-size: 11px; }
+.server-form select, .bot-target-select { width: 100%; min-width: 0; height: 41px; padding: 0 10px; color: var(--text); background: #111722; border: 1px solid #354057; border-radius: 8px; outline: none; font-size: calc(12.5px * var(--font-scale, 1)); }
 .server-form select:focus, .bot-target-select:focus { border-color: #877dff; box-shadow: 0 0 0 3px #877dff20; }
 .server-presets { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-top: 13px; }
 .server-profile-list { display: flex; flex-direction: column; gap: 7px; margin-top: 15px; }
@@ -34,20 +34,20 @@
 .server-profile-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .server-profile-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
 .reset-server-key-button { white-space: nowrap; }
-.server-profile-name { color: #e3eafa; font-size: 11px; }
+.server-profile-name { color: #e3eafa; font-size: calc(12.5px * var(--font-scale, 1)); }
 .server-profile-address { color: #8795ac; font: 10px Consolas, monospace; overflow-wrap: anywhere; }
-.server-empty { color: #78869d; padding: 10px 2px; font-size: 10px; line-height: 1.7; }
+.server-empty { color: #78869d; padding: 10px 2px; font-size: calc(12px * var(--font-scale, 1)); line-height: 1.7; }
 .bot-card { grid-template-columns: minmax(145px, 1fr) minmax(230px, 1.5fr) minmax(125px, auto) auto; align-items: center; }
 .bot-target-area { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; }
-.bot-target-select { height: 34px; font-size: 10px; }
-.target-current { color: #8e9cb3; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+.bot-target-select { height: 34px; font-size: calc(12px * var(--font-scale, 1)); }
+.target-current { color: #8e9cb3; font-size: calc(11.5px * var(--font-scale, 1)); line-height: 1.5; overflow-wrap: anywhere; }
 .lan-search-button { align-self: flex-start; }
 .bot-server-info { grid-column: 1 / -1; }
 .choice-list { display: flex; flex-direction: column; gap: 8px; max-height: 42vh; overflow: auto; margin: 16px 0 8px; }
 .world-choice-button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 13px; border: 1px solid #42506b; border-radius: 9px; background: #202a3b; color: #e9effc; text-align: left; }
 .world-choice-button:hover { border-color: #938aff; background: #2b3650; }
-.world-choice-button strong { font-size: 11px; }
-.world-choice-button span { color: #91a0b8; font-size: 9px; }
+.world-choice-button strong { font-size: calc(12.5px * var(--font-scale, 1)); }
+.world-choice-button span { color: #91a0b8; font-size: calc(11.5px * var(--font-scale, 1)); }
 .selection-dialog { width: min(520px, calc(100vw - 32px)); }
 .key-origin { margin-top: 16px; padding: 9px 11px; border: 1px solid #3a4963; border-radius: 8px; background: #111722; color: #b8c6dd; font: 10px Consolas, monospace; overflow-wrap: anywhere; }
 .key-fingerprint { margin-top: 8px; padding: 12px 11px; border: 1px solid #756aaf; border-radius: 8px; background: #17172b; color: #e1dcff; font: 10px/1.6 Consolas, monospace; overflow-wrap: anywhere; user-select: text; }

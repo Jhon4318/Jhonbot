@@ -41,7 +41,6 @@ const {
   CLIENT_CONNECTED_ORIGINAL,
   CLIENT_TIMEOUT_ORIGINAL,
   CLIENT_CLOSE_REASON_ORIGINAL,
-  CLIENT_CLOSE_STATUS_ORIGINAL,
   BEDROCK_CONNECTION_HANDLE_ORIGINAL,
   BEDROCK_CONNECTION_DECRYPTED_PACKET_ORIGINAL,
   BEDROCK_CONNECTION_READ_PACKET_ERROR_ORIGINAL,
@@ -73,7 +72,7 @@ const patchSource = fs.readFileSync(path.join(projectRoot, 'scripts', 'patch-bed
 
 test('expects the package version actually published by the pinned HTTP-capable commit', () => {
   assert.equal(EXPECTED_VERSION, '3.60.1')
-  assert.equal(packageJson.version, '0.9.14')
+  assert.equal(packageJson.version, '0.1.0')
 })
 
 test('patches the HTTP-capable bedrock-protocol discovery probe to pure-JavaScript RakNet', () => {

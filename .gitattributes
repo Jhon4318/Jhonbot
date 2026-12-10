@@ -1,0 +1,15 @@
+# Keep every text file LF in the repository and in the working tree, so that tests and
+# scripts behave the same on Windows (autocrlf) and Linux.
+* text=auto eol=lf
+
+# Windows batch files need CRLF line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.png binary
+*.ico binary
+*.icns binary
+*.zip binary
+*.exe binary
+*.asar binary

@@ -26,7 +26,7 @@ function validatePort (value) {
 
 function normalizeSignallingUrl (value, host, mode) {
   let raw = String(value ?? '').trim()
-  // Existing 0.3.0/0.3.1 The Hive profiles only stored host:port. Migrate those
+  // Older The Hive profiles only stored host:port. Migrate those
   // profiles to the HTTPS signalling origin confirmed by the endpoint probe.
   if (!raw && mode === 'http' && host.toLowerCase() === 'as.nethernet.playhive.com') {
     raw = 'https://as.nethernet.playhive.com'
@@ -135,7 +135,7 @@ function migrateSettings (parsed) {
       worldName: target.worldName,
       movementMode: item.movementMode === 'player' ? 'player' : 'chunk-hold',
       modules: item.modules && typeof item.modules === 'object' ? item.modules : {},
-      // These fields are stored by 0.9.0+ and must survive the settings migration.
+      // These fields are part of the stored settings and must survive the settings migration.
       // Losing them here causes skins and saved friend-world matching to disappear
       // when loadSettings() immediately writes the normalized settings back to disk.
       friendWorldSelection: item.friendWorldSelection && typeof item.friendWorldSelection === 'object' && !Array.isArray(item.friendWorldSelection)

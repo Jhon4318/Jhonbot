@@ -78,8 +78,6 @@ test('patch is idempotent and fails closed for unknown source layouts', () => {
 })
 
 test('main diagnostics contain only compression metadata, not authentication contents', () => {
-  const fs = require('node:fs')
-  const path = require('node:path')
   const mainSource = readMainSource()
   assert.match(mainSource, /algorithmName/)
   assert.match(mainSource, /params\.compression_threshold/)

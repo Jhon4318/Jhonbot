@@ -75,13 +75,18 @@ function openServerProfileForm (server = null) {
 }
 
 function renderServerProfiles () {
+  renderServerProfileRows()
+  scheduleListFit()
+}
+
+function renderServerProfileRows () {
   serverProfileList.replaceChildren()
   serverProfileFooter.replaceChildren()
   if (!state.servers.length) {
     serverProfileList.append(createElement('div', 'server-empty', '接続先はまだ登録されていません。「接続先追加」またはThe Hiveプリセットから登録してください。'))
     return
   }
-  const pageSize = 3
+  const pageSize = listPageSize()
   const pageCount = Math.max(1, Math.ceil(state.servers.length / pageSize))
   state.serverPage = Math.min(state.serverPage, pageCount - 1)
   const pageServers = state.servers.slice(state.serverPage * pageSize, (state.serverPage + 1) * pageSize)
@@ -147,6 +152,11 @@ function selectBot (botId) {
   releaseAllHeldInputs(); clearToggledControls(state.selectedBotId, true); state.inventoryCursor = null; state.selectedBotId=botId; state.selectedModId='inventory'; renderBots(); renderBotModulesPanel(true); renderModStore(); loadSelectedBotData()
 }
 function renderBots () {
+  renderBotRows()
+  scheduleListFit()
+}
+
+function renderBotRows () {
   botList.replaceChildren()
   const values = rootBots()
   const currentParent = parentBotFor(selectedBot())
@@ -159,7 +169,7 @@ function renderBots () {
   document.getElementById('onlineCount').textContent=String(values.filter(bot=>bot.status==='connected').length)
   document.getElementById('botListLabel').textContent=`${values.length} BOTS`
   botListFooter.replaceChildren()
-  const pageSize=3, pageCount=Math.max(1,Math.ceil(values.length/pageSize))
+  const pageSize=listPageSize(), pageCount=Math.max(1,Math.ceil(values.length/pageSize))
   state.botPage=Math.min(state.botPage,pageCount-1)
   const visibleBots=values.slice(state.botPage*pageSize,(state.botPage+1)*pageSize)
   for (const bot of visibleBots) {

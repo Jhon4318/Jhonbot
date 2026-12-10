@@ -1,4 +1,4 @@
-/* 0.9.0: scrollable world chat and connection log history */
+/* scrollable world chat and connection log history */
 .chat-panel .chat-messages {
   justify-content: flex-start !important;
   overscroll-behavior: contain;
@@ -9,7 +9,7 @@
   overflow-wrap: anywhere;
 }
 
-/* 0.9.0 graphical inventory */
+/* graphical inventory */
 .inventory-heading-actions { display: inline-flex; align-items: center; gap: 5px; }
 .inventory-dialog {
   width: min(760px, calc(100vw - 28px));
@@ -31,7 +31,7 @@
   border-radius: 8px;
   background: #101824;
   color: #c9d6ea;
-  font-size: 11px;
+  font-size: calc(12.5px * var(--font-scale, 1));
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -49,7 +49,7 @@
   display: block;
   margin-bottom: 7px;
   color: #aab8cf;
-  font-size: 10px;
+  font-size: calc(12px * var(--font-scale, 1));
 }
 .inventory-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
 .inventory-grid-slot {
@@ -91,7 +91,7 @@
   font: 10px Consolas, monospace;
   text-shadow: 1px 1px 1px #000;
 }
-.inventory-grid-slot .inventory-empty-label { font-size: 9px; color: #8795ac; text-align: center; }
+.inventory-grid-slot .inventory-empty-label { font-size: calc(11.5px * var(--font-scale, 1)); color: #8795ac; text-align: center; }
 .inventory-grid-slot .inventory-slot-number { position: absolute; left: 3px; top: 2px; font: 8px Consolas, monospace; color: #a8b5c9; }
 .hotbar-select-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
 .hotbar-select-button {
@@ -119,19 +119,19 @@
 }
 .skin-preview-placeholder { display: grid; place-items: center; color: #8492ab; font: 11px Consolas, monospace; }
 .skin-preview-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.skin-preview-info strong { color: #e2eaf8; font-size: 11px; overflow-wrap: anywhere; }
-.skin-preview-info span { color: #9eacc1; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+.skin-preview-info strong { color: #e2eaf8; font-size: calc(12.5px * var(--font-scale, 1)); overflow-wrap: anywhere; }
+.skin-preview-info span { color: #9eacc1; font-size: calc(11.5px * var(--font-scale, 1)); line-height: 1.5; overflow-wrap: anywhere; }
 
 @media (max-width: 600px) {
   .inventory-grid { gap: 3px; }
   .inventory-grid-slot { border-radius: 4px; }
-  .inventory-grid-slot .inventory-stack-count { right: 1px; bottom: 1px; font-size: 8px; }
+  .inventory-grid-slot .inventory-stack-count { right: 1px; bottom: 1px; font-size: calc(11px * var(--font-scale, 1)); }
   .inventory-equipment-row { flex-wrap: wrap; }
   .inventory-dialog { padding: 14px; }
 }
 
 
-/* 0.9.1 screenshot fit: compact Bot controls and keep inventory actions in view */
+/* screenshot fit: compact Bot controls and keep inventory actions in view */
 .control-panel .connection-summary {
   min-height: 25px;
 }
@@ -145,24 +145,24 @@
   gap: 2px;
 }
 .control-panel .control-select-mode-row > .field > span {
-  font-size: 8px;
+  font-size: calc(11px * var(--font-scale, 1));
 }
 .control-panel .control-select-mode-row .control-select-field select,
 .control-panel .control-select-mode-row .bot-mode-field select {
   height: 28px;
   min-height: 28px;
   padding: 0 7px;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
 }
 .control-panel .control-select-mode-row .bot-mode-description {
   margin-top: 0;
-  font-size: 7px;
+  font-size: calc(10.5px * var(--font-scale, 1));
   line-height: 1.2;
 }
 .control-panel .action-key {
   min-height: 22px;
   padding: 0 4px;
-  font-size: 7px;
+  font-size: calc(10.5px * var(--font-scale, 1));
 }
 .control-panel .diagnostic-card {
   margin-top: 0;
@@ -207,11 +207,11 @@
 }
 .selected-mod-operation-panel .inventory-empty {
   padding: 7px 6px;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
 }
 .selected-mod-operation-panel .inventory-action-note {
   padding: 5px 7px;
-  font-size: 8px;
+  font-size: calc(11px * var(--font-scale, 1));
   line-height: 1.25;
 }
 .selected-mod-operation-panel .drop-item-form {
@@ -221,20 +221,20 @@
   gap: 3px;
 }
 .selected-mod-operation-panel .drop-item-form .field span {
-  font-size: 8px;
+  font-size: calc(11px * var(--font-scale, 1));
 }
 .selected-mod-operation-panel .drop-item-form input,
 .selected-mod-operation-panel .drop-item-form select {
   height: 30px;
   padding: 0 6px;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
 }
 .selected-mod-operation-panel .drop-item-actions {
   gap: 5px;
 }
 .selected-mod-operation-panel .drop-item-actions button {
   min-height: 30px;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
 }
 .selected-mod-block {
   gap: 5px;
@@ -282,13 +282,13 @@
   max-height: 35px;
   height: 35px;
   padding: 6px 7px;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
   resize: none;
 }
 .chat-panel .chat-form .primary-button {
   min-height: 35px;
   padding: 0 12px;
-  font-size: 9px;
+  font-size: calc(11.5px * var(--font-scale, 1));
 }
 .chat-panel .chat-card > .goto-note { display: none !important; }
 
@@ -298,7 +298,7 @@
   padding: 4px 6px;
 }
 .log-panel .log-entry {
-  font-size: 8px;
+  font-size: calc(11px * var(--font-scale, 1));
 }
 
 /* Skin is a regular selectable Mod, so its panel follows the same compact card style. */
@@ -329,7 +329,7 @@
 }
 
 
-/* 0.9.2: keep log rows compact, readable and reliably scrollable */
+/* keep log rows compact, readable and reliably scrollable */
 .log-panel .log-list {
   display: flex;
   flex: 1 1 0;
@@ -360,7 +360,7 @@
   gap: 5px;
 }
 .control-panel .toggle-action-key small {
-  font-size: 7px;
+  font-size: calc(10.5px * var(--font-scale, 1));
   opacity: .65;
   font-weight: 500;
 }
@@ -384,12 +384,12 @@
   border-radius: 8px;
   background: #3a2029;
   color: #ffd7dc;
-  font-size: 11px;
+  font-size: calc(12.5px * var(--font-scale, 1));
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
-/* 0.9.4: preserve full connection messages and wrap at the panel edge. */
+/* preserve full connection messages and wrap at the panel edge. */
 .log-panel .log-list {
   overflow-x: hidden !important;
   overflow-y: auto !important;
@@ -435,7 +435,7 @@
 }
 .inventory-item-enchantments {
   color: #b9adff;
-  font-size: 8px;
+  font-size: calc(11px * var(--font-scale, 1));
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -444,7 +444,7 @@
   top: 1px;
   right: 4px;
   color: #d9d0ff;
-  font-size: 10px;
+  font-size: calc(12px * var(--font-scale, 1));
   font-weight: 800;
   line-height: 1;
   text-shadow: 0 1px 3px #000;
@@ -454,7 +454,7 @@
   min-width: 0;
 }
 .selected-mod-operation-panel .inventory-item-enchantments {
-  font-size: 7px;
+  font-size: calc(10.5px * var(--font-scale, 1));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
